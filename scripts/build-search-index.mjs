@@ -33,13 +33,18 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
+import { applyDrafts } from '../src/data/apply-drafts.js';
 
 const IN_FILE = path.join('src', 'data', 'shabads.json');
+const DRAFT_FILE = path.join('src', 'data', 'draft-notation.json');
 const FULL_INDEX_FILE = path.join('src', 'data', 'search-index.json');
 const PUBLIC_SEARCH_FILE = path.join('public', 'search-index.json');
 const PUBLIC_BROWSE_FILE = path.join('public', 'browse-index.json');
 
-const shabads = JSON.parse(await readFile(IN_FILE, 'utf8'));
+const shabads = applyDrafts(
+  JSON.parse(await readFile(IN_FILE, 'utf8')),
+  JSON.parse(await readFile(DRAFT_FILE, 'utf8')),
+);
 
 const index = shabads.map((s) => ({
   id: s.shabadId,

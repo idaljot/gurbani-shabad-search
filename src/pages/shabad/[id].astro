@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import TablaPlayer from '../../components/TablaPlayer.astro';
-import shabads from '../../data/shabads.json';
+import shabads from '../../data/all-shabads.js';
 import { RAAGS } from '../../data/raags.js';
 import { bySourceOrder } from '../../data/sources.js';
 
@@ -109,6 +109,14 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
     {hasNotation && (
       <section class="notation-panel">
         <h2>Sur / Notation</h2>
+        {shabad.draftNotes && (
+          <div class="draft-note" role="note">
+            <p><strong>Draft for class.</strong> Not yet checked by Ustaad ji.</p>
+            {shabad.draftNotes.length > 0 && (
+              <ul>{shabad.draftNotes.map((n) => <li>{n}</li>)}</ul>
+            )}
+          </div>
+        )}
         {shabad.alaap && (
           <div class="block">
             <p class="block-label">Alaap</p>
@@ -224,6 +232,13 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
       border: 1px solid #e8d4ad; border-radius: 8px; padding: 0.55rem 0.9rem; font-size: 0.95rem;
     }
     .taal-bar strong { font-weight: 600; }
+
+    .draft-note {
+      margin: 0 0 1rem; padding: 0.6rem 0.85rem; font-size: 0.9rem;
+      border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 6px;
+    }
+    .draft-note p { margin: 0; }
+    .draft-note ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
 
     .panels { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
     .panels.two { grid-template-columns: 1fr 1fr; }
