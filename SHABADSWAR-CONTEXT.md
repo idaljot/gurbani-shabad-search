@@ -5,7 +5,7 @@
 > Update the relevant section at the end of any session where something meaningful
 > changes. Point new chats at this file instead of re-pasting history.
 
-_Last updated: 2026-11-01_
+_Last updated: 2026-12-24_
 
 ---
 
@@ -135,6 +135,19 @@ on shabad pages now, gated only on review:
   `m`=shuddh, so meaning inverts if not migrated.
 - **Ustaad ji's notation PDFs received** (via Anmol) — extraction underway in the separate
   `gurmat-sangeet-data` repo (see that repo's `CLAUDE.md`).
+
+## Class drafts and the shabad workbook (2026-12-24)
+
+- **New shabads now arrive in Daljot's Google workbook** (one tab per shabad, one
+  cell per matra; its "Mapping" tab defines the marks). The link is not recorded
+  here; ask Daljot. The pipeline does not read it: tabs are converted by hand/script.
+- `src/data/draft-notation.json` holds 19 unreviewed shabads from it, laid over the
+  published ones by `all-shabads.js` / `apply-drafts.js`. Pages label them "Draft for
+  class" and list every guess. QSM, CL3 and 3UA drafts replace a published version.
+- `shabads.json` and `publish-notation` are untouched. Once a draft is confirmed,
+  add it to the form Sheet, publish, and delete its entry from the draft file.
+- Left out: "Prem ras rasak hue" (shabad not identified), Sab Avgan and the
+  untitled tabs. Ada Chautaal (Sun Man Andhe, LX8) is not in the tabla player.
 
 ## Notation intake from local files (workflow used 2026-11-01)
 

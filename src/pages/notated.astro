@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import shabads from '../data/shabads.json';
+import shabads from '../data/all-shabads.js';
 
 const records = shabads
   .filter((s) => Boolean(s.sthayi || s.antara || s.taal))
