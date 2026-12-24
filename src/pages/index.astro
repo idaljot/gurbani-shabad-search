@@ -42,6 +42,7 @@ const browsableRaags = Object.keys(RAAGS)
       <input
         id="search-box"
         type="text"
+        aria-label="Search by the first letter of each word"
         autocomplete="off"
         autocapitalize="off"
         spellcheck="false"
@@ -49,6 +50,7 @@ const browsableRaags = Object.keys(RAAGS)
         disabled
       />
       <p id="gurmukhi-preview" aria-live="polite">Loading search index…</p>
+      <noscript><p>Search needs JavaScript. You can still open the <a href="#recent-notated">recently notated shabads</a> or browse by raag below.</p></noscript>
       <div id="results-panel" class="results-panel" hidden>
         <p id="result-count"></p>
         <ul id="results"></ul>
@@ -124,26 +126,7 @@ const browsableRaags = Object.keys(RAAGS)
   <TablaPlayer id="floating-tabla" variant="floating" />
 
   <script>
-    const KEYMAP = {
-      a: '\u0a73', A: '\u0a05', e: '\u0a72', E: '\u0a13', s: '\u0a38', S: '\u0a36\u0a3c', h: '\u0a39',
-      k: '\u0a15', K: '\u0a16', g: '\u0a17', G: '\u0a18',
-      c: '\u0a1a', C: '\u0a1b', j: '\u0a1c', J: '\u0a1d', z: '\u0a1c\u0a3c',
-      t: '\u0a1f', T: '\u0a20', f: '\u0a21', F: '\u0a22', x: '\u0a23',
-      q: '\u0a24', Q: '\u0a25', d: '\u0a26', D: '\u0a27', n: '\u0a28',
-      p: '\u0a2a', P: '\u0a2b', b: '\u0a2c', B: '\u0a2d', m: '\u0a2e',
-      X: '\u0a2f', r: '\u0a30', l: '\u0a32', L: '\u0a32\u0a3c', v: '\u0a35', V: '\u0a5c',
-      Z: '\u0a17\u0a3c', '0': '\u0a66', '1': '\u0a67', '2': '\u0a68', '3': '\u0a69', '4': '\u0a6a',
-      '5': '\u0a6b', '6': '\u0a6c', '7': '\u0a6d', '8': '\u0a6e', '9': '\u0a6f',
-    };
-
-    function romanToGurmukhi(input) {
-      let out = '';
-      for (const ch of input) {
-        if (ch === ' ') { out += ' '; continue; }
-        if (KEYMAP[ch]) out += KEYMAP[ch];
-      }
-      return out;
-    }
+    import { foldLetters, toFirstLetters } from '../lib/first-letters.js';
 
     // Loaded via fetch() instead of an inlined <script type="application/json">
     // blob — the previous approach embedded ~19MB directly in the HTML
@@ -175,10 +158,14 @@ const browsableRaags = Object.keys(RAAGS)
         return res.json();
       })
       .then((data) => {
+        // Fold once here rather than on every keystroke.
+        for (const s of data) for (const l of s.lines) l.key = foldLetters(l.fl);
         shabads = data;
         loadingInputs.forEach((el) => { el.disabled = false; });
         searchBox.placeholder = 'Type first letters, e.g. gmsshn';
         preview.textContent = '';
+        // The browser may have restored typed text or filters (Back button).
+        render();
       })
       .catch(() => {
         searchBox.placeholder = 'Search unavailable — please reload';
@@ -197,8 +184,8 @@ const browsableRaags = Object.keys(RAAGS)
     function render() {
       if (!shabads) return;
       const raw = searchBox.value.trim();
-      const query = romanToGurmukhi(raw).replace(/\s+/g, '');
-      preview.textContent = raw ? 'Searching: ' + romanToGurmukhi(raw) : '';
+      const query = toFirstLetters(raw);
+      preview.textContent = !raw ? '' : query ? 'Searching: ' + query : 'No Gurmukhi letters in that search.';
 
       const active = hasActiveQuery();
       resultsPanel.hidden = !active;
@@ -213,7 +200,7 @@ const browsableRaags = Object.keys(RAAGS)
 
       function findMatchedLine(s) {
         if (!s.lines) return null;
-        return s.lines.find((l) => (l.fl || '').replace(/\s+/g, '').startsWith(query));
+        return s.lines.find((l) => l.key.startsWith(query));
       }
 
       const matches = [];
@@ -224,7 +211,8 @@ const browsableRaags = Object.keys(RAAGS)
         if (taal && s.taal !== taal) continue;
         if (notatedOnly && !s.hasNotation) continue;
         let preview = s.preview;
-        if (query) {
+        if (raw) {
+          if (!query) break; // typed something unusable: show no results, not all
           const matchedLine = findMatchedLine(s);
           if (!matchedLine) continue;
           preview = matchedLine.t;

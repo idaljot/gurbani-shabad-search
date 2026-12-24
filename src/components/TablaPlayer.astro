@@ -494,6 +494,16 @@ const initialKey = parseKey(presetKey) || 'C';
 <script>
   import { TAALS, DEFAULT_TAAL, BOL_ALIASES, BASE_BOLS, SAMPLE_TAKES } from '../data/taals.js';
 
+  // tone.js can fail to load (blocked, offline). Say so and stop here; the
+  // rest of the page, notation included, does not depend on this script.
+  if (!window.Tone) {
+    document.querySelectorAll('[data-tabla-player]').forEach((el) => {
+      el.textContent = 'The tabla player could not load. Reload the page to try again.';
+      el.style.padding = '0.75rem 1rem';
+    });
+    throw new Error('Tone.js did not load');
+  }
+
   const PITCHES = {
     dha: 'A1',
     dhin: 'C2',

@@ -249,7 +249,9 @@ def parse_tab(rows, ids, by_line):
     entry['taal'] = taal
     for text in head:
         m = re.search(r'(?i)\b(\d{2,3})\s*bpm\b', text) or re.search(rf'(?:{TAALS[taal][1]})\s+(\d{{2,3}})$', text)
-        if m and 30 <= int(m[1]) <= 400:
+        if m:
+            if not 40 <= int(m[1]) <= 200:
+                raise Skip(f'Tempo {m[1]} is outside the tabla player\'s range, 40 to 200.')
             entry['tempo'] = m[1]
             break
     entry['notes'] = [AUTO_NOTE] + notes

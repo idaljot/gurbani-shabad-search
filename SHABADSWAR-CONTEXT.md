@@ -153,6 +153,8 @@ on shabad pages now, gated only on review:
 - The first 19 drafts were converted by hand and include guesses, listed on their
   pages. `data/workbook-tabs.json` keeps the sync off those tabs until they are
   edited; an edited tab must then meet the normal rules.
+- `scripts/test-site.mjs` checks the built site (links, counts, notation, taals, search,
+  private details). The weekly job runs it before publishing, so a failure publishes nothing.
 - Ada Chautaal is not in the tabla player or the sync. To add a taal, add it to both
   `taals.js` and `TAALS` in the script.
 - The weekly status commit also counts as repo activity; GitHub pauses scheduled

@@ -8,6 +8,7 @@
     "prebuild": "npm run build-search-index",
     "build": "astro build",
     "preview": "astro preview",
+    "test": "python3 scripts/test_sync_workbook.py && node scripts/test-site.mjs",
     "fetch-base": "node scripts/fetch-base.mjs",
     "fetch-notation": "node scripts/fetch-notation.mjs",
     "fetch-data": "npm run fetch-base && npm run fetch-notation",
