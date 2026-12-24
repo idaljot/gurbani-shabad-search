@@ -41,7 +41,7 @@ const hasNotation = Boolean(shabad.sthayi || shabad.antara || shabad.taal || sha
 const raagInfo = RAAGS[shabad.raag];
 const hasMusicalInfo = Boolean(
   raagInfo && (
-    raagInfo.thaat || raagInfo.arohi || raagInfo.avrohi || raagInfo.vadi || raagInfo.samvadi ||
+    raagInfo.thaat || raagInfo.jati || raagInfo.tukda || raagInfo.aroh || raagInfo.avroh || raagInfo.vadi || raagInfo.samvadi ||
     (raagInfo.komal && raagInfo.komal.length) || (raagInfo.teevra && raagInfo.teevra.length) ||
     (raagInfo.varjit && raagInfo.varjit.length) || raagInfo.time || raagInfo.mood || raagInfo.notes
   )
@@ -57,6 +57,7 @@ const titleLine = (shabad.previewLine || shabad.firstLine || '')
 const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(' · ');
 ---
 <Layout title={pageTitle}>
+  <h1 class="visually-hidden">{titleLine}</h1>
   <div class="top-row">
     <p class="back"><a href="/">&larr; Back to search</a></p>
     <nav class="shabad-nav compact" aria-label="Adjacent shabads">
@@ -155,16 +156,23 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
             &#9654; Watch on YouTube
           </a>
         )}
+        {hasMusicalInfo && raagInfo.status !== 'approved' && (
+          <p class="raag-coming-soon">
+            {raagInfo.sourceNote || 'Compiled from public sources'} &mdash; pending review by Bhai Jaspal Singh Ji
+          </p>
+        )}
         {hasMusicalInfo ? (
           <dl class="raag-facts">
             {raagInfo.thaat && <><dt>Thaat</dt><dd>{raagInfo.thaat}</dd></>}
-            {raagInfo.arohi && <><dt>Arohi</dt><dd>{raagInfo.arohi}</dd></>}
-            {raagInfo.avrohi && <><dt>Avrohi</dt><dd>{raagInfo.avrohi}</dd></>}
+            {raagInfo.jati && <><dt>Jati</dt><dd>{raagInfo.jati}</dd></>}
+            {raagInfo.aroh && <><dt>Aroh</dt><dd>{raagInfo.aroh}</dd></>}
+            {raagInfo.avroh && <><dt>Avroh</dt><dd>{raagInfo.avroh}</dd></>}
             {raagInfo.vadi && <><dt>Vadi</dt><dd>{raagInfo.vadi}</dd></>}
             {raagInfo.samvadi && <><dt>Samvadi</dt><dd>{raagInfo.samvadi}</dd></>}
             {raagInfo.komal && raagInfo.komal.length > 0 && <><dt>Komal swars</dt><dd>{raagInfo.komal.join(', ')}</dd></>}
             {raagInfo.teevra && raagInfo.teevra.length > 0 && <><dt>Teevra swars</dt><dd>{raagInfo.teevra.join(', ')}</dd></>}
             {raagInfo.varjit && raagInfo.varjit.length > 0 && <><dt>Varjit swars</dt><dd>{raagInfo.varjit.join(', ')}</dd></>}
+            {raagInfo.tukda && <><dt>Tukda</dt><dd>{raagInfo.tukda}</dd></>}
             {raagInfo.time && <><dt>Time</dt><dd>{raagInfo.time}</dd></>}
             {raagInfo.mood && <><dt>Mood</dt><dd>{raagInfo.mood}</dd></>}
             {raagInfo.notes && <><dt>Notes</dt><dd>{raagInfo.notes}</dd></>}
@@ -176,7 +184,7 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
     </details>
   )}
 
-  <nav class="shabad-nav bottom" aria-label="Adjacent shabads">
+  <nav class="shabad-nav bottom" aria-label="Adjacent shabads, end of page">
     {prevId ? (
       <a class="nav-btn" href={`/shabad/${prevId}/`}>&larr; Previous shabad</a>
     ) : (
@@ -193,6 +201,10 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
     .top-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 0.75rem; margin: 0 0 1.25rem;
+    }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
     }
     .back { margin: 0; }
     .back a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
@@ -241,10 +253,11 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
     .draft-note ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
 
     .panels { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
-    .panels.two { grid-template-columns: 1fr 1fr; }
-    .panels.one { grid-template-columns: 1fr; }
+    /* minmax(0, …): a long notation line must not widen its column. */
+    .panels.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .panels.one { grid-template-columns: minmax(0, 1fr); }
     @media (max-width: 700px) {
-      .panels.two { grid-template-columns: 1fr; }
+      .panels.two { grid-template-columns: minmax(0, 1fr); }
       /* Stacked on a phone, notation first — otherwise you scroll past the
          whole shabad text before reaching the sthayi. */
       .panels.two .notation-panel { order: -1; }
@@ -271,7 +284,7 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
     .block-label { margin: 0 0 0.4rem; font-size: 0.9rem; font-weight: 600; color: var(--accent); font-family: var(--font-body); }
     pre {
       margin: 0; font-family: var(--font-gurmukhi), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-      font-size: 1.05rem; line-height: 1.9; white-space: pre; overflow-x: auto;
+      font-size: 1.05rem; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere;
       background: #fffdf9; padding: 0.85rem 1rem; border-radius: 4px;
       border-left: 3px solid var(--accent);
     }

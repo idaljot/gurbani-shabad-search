@@ -17,6 +17,7 @@ A Gurbani kirtan notation & search site (Astro static site, no backend), built a
 
 - `npm run dev` — local dev (auto-builds the search index)
 - `npm run build` — production build (auto-builds the search index)
+- `npm test` — site rules and workbook sync tests; run `npm run build` first
 - `npm run fetch-base` / `fetch-notation` / `fetch-data` — data crawls
 - `npm run publish-notation` — publish reviewed notation
 - `npm run build-search-index` — rebuild search index

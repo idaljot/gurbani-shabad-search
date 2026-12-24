@@ -52,6 +52,7 @@ class Sync(unittest.TestCase):
         self.assertIn('does not exist', self.reason(tab(['Shabad ID', '900000'])))
         self.assertIn('more than one shabad', self.reason(tab(['Shabad ID: L5F', '/shabad/QTR/'])))
         self.assertIn('one taal', self.reason(tab(taal='Ada Chautaal')))
+        self.assertIn('outside the tabla', self.reason(tab(taal='qwl - kihrvw 300 bpm')))
         self.assertIn('beats', self.reason(tab(taal='qwl - rUpk')))
         self.assertIn('B5 is not a note', self.reason(tab(sthayi=[['S', 'Bo']])))
         self.assertIn('empty beat', self.reason(tab(sthayi=[['S', '', 'S']])))
