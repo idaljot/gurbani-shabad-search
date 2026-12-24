@@ -136,18 +136,27 @@ on shabad pages now, gated only on review:
 - **Ustaad ji's notation PDFs received** (via Anmol) — extraction underway in the separate
   `gurmat-sangeet-data` repo (see that repo's `CLAUDE.md`).
 
-## Class drafts and the shabad workbook (2026-12-24)
+## Class workbook: weekly automatic sync (2026-12-24)
 
-- **New shabads now arrive in Daljot's Google workbook** (one tab per shabad, one
-  cell per matra; its "Mapping" tab defines the marks). The link is not recorded
-  here; ask Daljot. The pipeline does not read it: tabs are converted by hand/script.
-- `src/data/draft-notation.json` holds 19 unreviewed shabads from it, laid over the
-  published ones by `all-shabads.js` / `apply-drafts.js`. Pages label them "Draft for
-  class" and list every guess. QSM, CL3 and 3UA drafts replace a published version.
-- `shabads.json` and `publish-notation` are untouched. Once a draft is confirmed,
-  add it to the form Sheet, publish, and delete its entry from the draft file.
-- Left out: "Prem ras rasak hue" (shabad not identified), Sab Avgan and the
-  untitled tabs. Ada Chautaal (Sun Man Andhe, LX8) is not in the tabla player.
+- **New shabads go in Daljot's Google workbook** (one tab per shabad, one cell per
+  matra; its "Mapping" tab defines the marks). The link is the repo secret
+  `WORKBOOK_URL`; keep it out of the repo.
+- Every Sunday `.github/workflows/sync-workbook.yml` runs `scripts/sync_workbook.py`,
+  builds, and commits to `main`, which deploys. No one reviews it first: Daljot wants
+  the site to run without upkeep. It can also be started from the Actions tab.
+- Tabs it can't read with certainty are skipped; `/workbook/` lists each with the
+  reason, plus instructions for classmates. The script's docstring has the rules.
+- Drafts live in `src/data/draft-notation.json`, laid over `shabads.json` at build
+  time and labelled "Draft for class". Published notation is never replaced by the
+  sync. Once Ustaad ji confirms a draft, add it to the form Sheet, publish, and
+  delete the draft entry **and** its workbook ID, or the tab is reported as skipped.
+- The first 19 drafts were converted by hand and include guesses, listed on their
+  pages. `data/workbook-tabs.json` keeps the sync off those tabs until they are
+  edited; an edited tab must then meet the normal rules.
+- Ada Chautaal is not in the tabla player or the sync. To add a taal, add it to both
+  `taals.js` and `TAALS` in the script.
+- The weekly status commit also counts as repo activity; GitHub pauses scheduled
+  jobs in public repos after 60 days without any.
 
 ## Notation intake from local files (workflow used 2026-11-01)
 

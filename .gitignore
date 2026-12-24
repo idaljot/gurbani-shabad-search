@@ -13,3 +13,6 @@ dist/
 src/data/search-index.json
 public/search-index.json
 public/browse-index.json
+
+# Python bytecode (scripts/sync_workbook.py)
+__pycache__/
