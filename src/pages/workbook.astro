@@ -1,0 +1,43 @@
+---
+import Layout from '../layouts/Layout.astro';
+import status from '../data/workbook-status.json';
+
+const checked = new Date(status.checkedAt).toLocaleDateString('en-CA', {
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Edmonton',
+});
+const added = status.tabs.filter((t) => !t.reason);
+const skipped = status.tabs.filter((t) => t.reason);
+---
+<Layout title="Class Workbook · Shabad Notes">
+  <p class="back"><a href="/notated/">&larr; All notated shabads</a></p>
+  <h1>Class Workbook</h1>
+  <p>The site reads the class workbook every Sunday. Last read: {checked}.</p>
+
+  <h2>Adding a shabad</h2>
+  <ol>
+    <li>Copy a tab that is already set up and give the copy a new name.</li>
+    <li>In a row above Sthayi, paste the link to the shabad's page on this site. <a href="/">Search</a> to find it.</li>
+    <li>Keep one taal, with its row of beat numbers. Add the tempo as "115 bpm" if you know it.</li>
+    <li>Keep the "Sthayi" and "Antara" labels, one of each.</li>
+    <li>Put one beat in each cell, using the marks from the Mapping tab.</li>
+  </ol>
+  <p>A tab that can't be read exactly is skipped, and the reason is listed here.</p>
+
+  <h2>Not on the site ({skipped.length})</h2>
+  <ul>{skipped.map((t) => <li><strong>{t.tab}</strong>: {t.reason}</li>)}</ul>
+
+  <h2>On the site ({added.length})</h2>
+  <ul>
+    {added.map((t) => (
+      <li>{t.tab}: {t.ids.map((id, i) => <>{i > 0 && ', '}<a href={`/shabad/${id}/`}>{id}</a></>)}</li>
+    ))}
+  </ul>
+
+  <style>
+    .back { margin: 0 0 1rem; }
+    .back a { text-decoration: none; font-size: 0.9rem; }
+    a { color: var(--accent); }
+    h2 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+    li { margin: 0.3rem 0; overflow-wrap: anywhere; }
+  </style>
+</Layout>

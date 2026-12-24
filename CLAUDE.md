@@ -38,6 +38,10 @@ A Gurbani kirtan notation & search site (Astro static site, no backend), built a
     pre-publish review gate) are exempt and may go direct-to-main.
   - When a change needs review, the Cloudflare preview link is already posted on
     the PR — share it with the reviewer.
+- **Weekly workbook sync is unattended** (owner's decision, 2026-12-24).
+  `.github/workflows/sync-workbook.yml` commits drafts straight to `main` every
+  Sunday. It must stay strict: skip a tab with a reason, never guess, never
+  touch `shabads.json`. Run `python3 scripts/test_sync_workbook.py` after edits.
 - **Never guess notation.** Human-gated decisions (e.g. the Ma swar convention)
   must be confirmed by Ustaad ji before encoding — leave them open, don't invent.
 - Keep the crawl (infrequent) decoupled from notation merging, with a
