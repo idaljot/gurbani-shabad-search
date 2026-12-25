@@ -5,7 +5,7 @@
  *
  *   - src/data/search-index.json — full lean index, imported at BUILD TIME
  *     by index.astro/browse.astro for the static shell (filter option
- *     lists, Recently Notated, raag chip counts). None of this ships to
+ *     lists, Recently Added, raag chip counts). None of this ships to
  *     the browser as-is; Astro bakes it into static HTML.
  *   - public/search-index.json — the subset the homepage's client-side
  *     search actually reads (id/source/raag/writer/preview/taal/
@@ -19,7 +19,7 @@
  * for the homepage's ~23s FCP/LCP: previously this same data was inlined
  * into a <script type="application/json"> tag, so the browser couldn't
  * paint anything until the whole ~19MB document had arrived. Now the
- * shell (header, search box, filters, Recently Notated, Browse by Raag)
+ * shell (header, search box, filters, Recently Added, Browse by Raag)
  * renders immediately, and the search data streams in afterward via
  * fetch().
  *
@@ -33,7 +33,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { applyDrafts } from '../src/data/apply-drafts.js';
+import { applyDrafts, hasNotation } from '../src/data/apply-drafts.js';
 
 const IN_FILE = path.join('src', 'data', 'shabads.json');
 const DRAFT_FILE = path.join('src', 'data', 'draft-notation.json');
@@ -54,8 +54,8 @@ const index = shabads.map((s) => ({
   writer: s.writer,
   preview: s.previewLine || s.firstLine || '',
   taal: s.taal || null,
-  hasNotation: Boolean(s.sthayi || s.antara || s.taal),
-  notatedAt: s.notatedAt || null,
+  hasNotation: hasNotation(s),
+  firstNotated: s.firstNotated,
   lines: s.lines.map((l) => ({ t: l.t, fl: l.fl })),
 }));
 

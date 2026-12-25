@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import shabads from '../../data/all-shabads.js';
+import { hasNotation } from '../../data/apply-drafts.js';
 import { RAAGS } from '../../data/raags.js';
 
 export function getStaticPaths() {
@@ -21,7 +22,7 @@ const raagShabads = shabads
     writer: s.writer,
     preview: s.previewLine || s.firstLine || '',
     taal: s.taal || null,
-    hasNotation: Boolean(s.sthayi || s.antara || s.taal),
+    hasNotation: hasNotation(s),
   }));
 
 // Surface notated shabads first (max 3) since they're the ones a class can

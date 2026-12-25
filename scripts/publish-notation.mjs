@@ -23,7 +23,7 @@
  *      replaces prior work, so this is the one thing worth double-checking
  *      before publishing).
  *   5. Prompt for confirmation. Only "y" stages src/data/shabads.json
- *      specifically (never `git add -A` or any other file), commits, and
+ *      plus the history and first-date files (never `git add -A`), commits, and
  *      pushes to whatever branch is currently checked out.
  *
  * This is manually triggered only — it is not wired into any schedule, git
@@ -37,7 +37,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import readline from 'node:readline/promises';
 import { stdin, stdout } from 'node:process';
-import { fetchNotation, mergeNotation } from './fetch-notation.mjs';
+import { fetchNotation, mergeNotation, recordChanges, FIRST_FILE, HISTORY_FILE } from './fetch-notation.mjs';
 
 const BASE_FILE = path.join('src', 'data', 'shabads-base.json');
 const OUT_FILE = path.join('src', 'data', 'shabads.json');
@@ -149,12 +149,8 @@ async function main() {
     process.exit(1);
   }
 
-  let oldShabads = [];
-  try {
-    oldShabads = JSON.parse(await readFile(OUT_FILE, 'utf-8'));
-  } catch {
-    console.warn(`\nNo existing ${OUT_FILE} found — treating this as a first publish.`);
-  }
+  // Notation is never removed, so the current file must be readable.
+  const oldShabads = JSON.parse(await readFile(OUT_FILE, 'utf-8'));
 
   console.log('\nFetching notation Sheet...');
   const notation = await fetchNotation();
@@ -165,7 +161,7 @@ async function main() {
   }
   console.log('done.');
 
-  const { shabads: newShabads, notationCount } = mergeNotation(base, notation, []);
+  const { shabads: newShabads, notationCount } = mergeNotation(base, notation, oldShabads);
 
   await writeFile(OUT_FILE, JSON.stringify(newShabads), 'utf-8');
   console.log(`Merged onto ${base.length} base shabads — ${notationCount} now have notation.`);
@@ -178,6 +174,7 @@ async function main() {
   }
 
   printSummary(entries);
+  if (entries.some((e) => e.isRemoval)) throw new Error('a shabad would lose its notation');
 
   const proceed = await confirm('\nPublish these changes to src/data/shabads.json? (y/n) ');
   if (!proceed) {
@@ -186,10 +183,12 @@ async function main() {
     process.exit(0);
   }
 
+  await recordChanges(oldShabads, newShabads);
+
   const branch = git(['rev-parse', '--abbrev-ref', 'HEAD']);
   const isoDate = new Date().toISOString().slice(0, 10);
 
-  git(['add', OUT_FILE]);
+  git(['add', OUT_FILE, HISTORY_FILE, FIRST_FILE]);
   git(['commit', '-m', `Publish notation update ${isoDate}`]);
   git(['push', 'origin', branch]);
 

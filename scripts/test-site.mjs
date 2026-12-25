@@ -7,6 +7,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { TAALS } from '../src/data/taals.js';
+import { hasNotation, longDate, recentlyAdded } from '../src/data/apply-drafts.js';
+import { GRID_TAALS, readCell, thekasFor } from '../src/lib/beat-grid.js';
 import { foldLetters, toFirstLetters } from '../src/lib/first-letters.js';
 
 const read = (f) => readFileSync(f, 'utf8');
@@ -30,22 +32,21 @@ rule('every shabad has text, raag and writer', index.filter((s) => !s.preview ||
 rule('no HTML in shabad text', index.filter((s) => /[<>]/.test(JSON.stringify(s))).map((s) => s.id));
 rule('no shabads lost', index.length < 12000 ? [`only ${index.length}`] : []);
 
-// ---- Drafts (LX8's taal is explained on its page; 25S holds two labelled sets) ----
-rule('draft taals work in the tabla player', Object.keys(drafts).filter((id) => id !== 'LX8' && !TAALS[drafts[id].taal]));
-rule('draft tempos fit the player', Object.keys(drafts).filter((id) => drafts[id].tempo && !(drafts[id].tempo >= 40 && drafts[id].tempo <= 200)));
+// ---- Workbook notation (Ada Chautaal is not in the player; the page says so) ----
+const beatCount = (taal) => GRID_TAALS[taal]?.vibhags.reduce((a, b) => a + b, 0);
+const sections = Object.entries(drafts).flatMap(([id, d]) => d.versions.flatMap((v) => v.sections.map((s) => ({ id, v, ...s }))));
+rule('grid taals agree with the tabla player', Object.keys(GRID_TAALS).filter((t) => t !== 'Ada Chautaal' && TAALS[t]?.vibhags.join() !== GRID_TAALS[t].vibhags.join()));
+rule('workbook taals have a grid', sections.filter((s) => !beatCount(s.taal)).map((s) => `${s.id} ${s.taal}`));
+rule('tempos fit the player', Object.entries(drafts).flatMap(([id, d]) => d.versions.filter((v) => v.tempo && !(v.tempo >= 40 && v.tempo <= 200)).map(() => id)));
 const NOTE = "\\.?[SRGMPDNrgmdn]'?";
-const LINE = new RegExp(`^(?:\\*?(?:${NOTE}|\\((?:${NOTE})+\\)|[-_])\\*?| )+$`);
-const badLines = [];
-for (const [id, d] of Object.entries(drafts)) {
-  for (const line of `${d.sthayi || ''}\n${d.antara || ''}`.split('\n')) {
-    if (!line || (id === '25S' && /^\d, \d \(\w+\)$/.test(line))) continue;
-    if (!LINE.test(line)) { badLines.push(`${id} "${line}"`); continue; }
-    const beats = line.replace(/\([^)]*\)/g, 'x').replace(/[.'* ]/g, '').length;
-    const cycle = TAALS[id === 'LX8' ? 'Deepchandi' : d.taal]?.beats.length; // both 14 beats
-    if (beats > cycle) badLines.push(`${id} "${line}" has ${beats} beats`);
-  }
-}
-rule('draft lines are valid notes and fit the taal', badLines);
+const CELL = new RegExp(`^(?:·|[-_]|\\*?(?:${NOTE}|\\((?:${NOTE}){2,}\\))\\*?)$`);
+rule('every beat is a valid note or empty, one per beat of the taal', sections.flatMap((s) => s.cycles
+  .filter((line) => line.split(' ').length !== beatCount(s.taal) || !line.split(' ').every((c) => CELL.test(c)) || !/[A-Za-z]/.test(line))
+  .map((line) => `${s.id} "${line}"`)));
+rule('thekas have one bol per beat, in Gurmukhi', sections.flatMap((s) => thekasFor(s.taal, s.v)
+  .filter((t) => t.length !== beatCount(s.taal) || t.some((b) => !/^([\u0a00-\u0a7f]+|-)$/.test(b))).map((t) => `${s.id} ${t.join(' ')}`)));
+rule('no beat is read as fewer notes than typed', sections.flatMap((s) => s.cycles.flatMap((l) => l.split(' ')))
+  .filter((c) => c !== '·' && readCell(c).notes.length !== (c.match(/[A-Za-z_-]/g) || []).length));
 
 // ---- Search ----
 rule('search accepts Roman, Gurmukhi and pasted lines', expect([
@@ -92,15 +93,43 @@ rule('no private email or workbook link on pages', leaks);
 rule('every shabad has a page', ids.filter((id) => !existsSync(`dist/shabad/${id}/index.html`)));
 rule('unknown addresses get a "not found" page', existsSync('dist/404.html') ? [] : ['dist/404.html is missing']);
 
-const isDraftPage = (id) => read(`dist/shabad/${id}/index.html`).includes('Draft for class');
-const published = shabads.filter((s) => (s.sthayi || s.antara) && !drafts[s.shabadId]).map((s) => s.shabadId);
-rule('drafts are labelled, published notation is not', [
-  ...Object.keys(drafts).filter((id) => !isDraftPage(id)), ...published.filter(isDraftPage)]);
-const count = index.filter((s) => s.hasNotation).length;
+// ---- Notation on pages ----
+const shabadPage = (id) => read(`dist/shabad/${id}/index.html`);
+const isDraftPage = (id) => shabadPage(id).includes('Draft for class');
+const form = shabads.filter((s) => hasNotation(s) && !drafts[s.shabadId]);
+rule('workbook notation is labelled as a draft, form notation is not', [
+  ...Object.keys(drafts).filter((id) => !isDraftPage(id)), ...form.map((s) => s.shabadId).filter(isDraftPage)]);
+rule('every beat in the data is on its page, in order', Object.entries(drafts).filter(([id, d]) => {
+  const shown = [...shabadPage(id).matchAll(/data-beat="(\d+)" data-cell="([^"]*)"/g)].map(([, n, c]) => `${n}${c.replace(/&#39;/g, "'")}`);
+  return shown.join(' ') !== d.versions.flatMap((v) => v.sections.flatMap((s) => s.cycles.flatMap((l) => l.split(' ').map((c, i) => `${i + 1}${c}`)))).join(' ');
+}).map(([id]) => id));
+const lines = (t) => t.replace(/\r\n?/g, '\n');
+const unescape = (t) => t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+rule('form notation is shown as typed', form.filter((s) => ['sthayi', 'antara', 'alaap'].some((f) => (
+  s[f] && !lines(unescape(shabadPage(s.shabadId))).includes(lines(s[f]).trim())))).map((s) => s.shabadId));
+rule('replaced notation is never shown', [
+  ...pages.filter((p) => /notation-history|savedAt/.test(read(path.join('dist', p)))),
+  ...['src/pages', 'src/components', 'src/layouts', 'src/lib'].flatMap((d) => readdirSync(d, { recursive: true }).map((f) => path.join(d, f)))
+    .filter((f) => statSync(f).isFile() && read(f).includes('notation-history'))]);
+
+// ---- Counts and dates ----
+const notated = index.filter((s) => s.hasNotation);
 rule('notated counts agree', expect([
-  ['home', read('dist/index.html').includes(`${count} with sur`)],
-  ['notated list', read('dist/notated/index.html').includes(`${count} shabads with`)],
+  ['home', read('dist/index.html').includes(`${notated.length} with sur`)],
+  ['notated list', read('dist/notated/index.html').includes(`${notated.length} shabads with`)],
+  ['data', notated.length === new Set([...Object.keys(drafts), ...form.map((s) => s.shabadId)]).size],
 ]));
+const firstDates = json('src/data/first-notated.json');
+rule('every notated shabad has the date it was first added', notated.filter((s) => !/^20\d\d-\d\d-\d\d$/.test(firstDates[s.id])).map((s) => s.id));
+const newest = Object.values(firstDates).sort().at(-1);
+const recent = recentlyAdded(notated.map((s) => ({ ...s, firstNotated: firstDates[s.id] })));
+const homeList = read('dist/index.html').match(/id="recently-added"[\s\S]*?<\/section>/)?.[0] || '';
+rule('the homepage lists the latest week of new shabads', [
+  ...(homeList.includes(longDate(newest)) ? [] : [`${newest} is missing`]),
+  ...(homeList.match(/\/shabad\//g)?.length === recent.length ? [] : ['wrong number listed']),
+  ...recent.filter((s) => !homeList.includes(`/shabad/${s.id}/`)).map((s) => s.id)]);
+const listed = JSON.parse(read('dist/notated/index.html').match(/id="notated-data">([\s\S]*?)<\/script>/)[1]).map((s) => s.firstNotated);
+rule('the notated page is newest first', listed.join() === [...listed].sort().reverse().join() ? [] : ['out of order']);
 
 console.log(failed ? `\n${failed} rule(s) broken` : '\nAll rules hold');
 process.exit(failed ? 1 : 0);

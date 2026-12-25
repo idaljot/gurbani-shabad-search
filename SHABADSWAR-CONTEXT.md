@@ -5,7 +5,7 @@
 > Update the relevant section at the end of any session where something meaningful
 > changes. Point new chats at this file instead of re-pasting history.
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-25_
 
 ---
 
@@ -144,19 +144,35 @@ on shabad pages now, gated only on review:
 - Every Sunday `.github/workflows/sync-workbook.yml` runs `scripts/sync_workbook.py`,
   builds, and commits to `main`, which deploys. No one reviews it first: Daljot wants
   the site to run without upkeep. It can also be started from the Actions tab.
-- Tabs it can't read with certainty are skipped; `/workbook/` lists each with the
-  reason, plus instructions for classmates. The script's docstring has the rules.
-- Drafts live in `src/data/draft-notation.json`, laid over `shabads.json` at build
-  time and labelled "Draft for class". Published notation is never replaced by the
-  sync. Once Ustaad ji confirms a draft, add it to the form Sheet, publish, and
-  delete the draft entry **and** its workbook ID, or the tab is reported as skipped.
-- The first 19 drafts were converted by hand and include guesses, listed on their
-  pages. `data/workbook-tabs.json` keeps the sync off those tabs until they are
-  edited; an edited tab must then meet the normal rules.
+- **What is read.** One cell under a beat number is one beat, and each row keeps the
+  beat it is typed on. Notes without beat numbers are held back. `/workbook/` lists
+  every tab, why it is held back, and any part that was left out. The docstring of
+  `sync_workbook.py` has the rules.
+- **Which shabad.** An ID or link in the tab, then the match saved in
+  `data/workbook-tabs.json`, then a title search (`match_shabad.py`). A search match
+  shows as "Matched by title" on `/workbook/`; pasting the right link in the tab
+  corrects it. The wrongly matched shabad keeps its notation, with a warning on its
+  page, because nothing is ever removed automatically.
+- **Nothing is removed.** Deleted, emptied, hidden, renamed or unreadable tabs keep the
+  last saved copy; a section or version left out of an edit does too. Replaced copies
+  go to `notation-history.json`. The job stops if anything is lost (`check_no_loss.py`).
+- **Only changed tabs are read again.** `workbook-tabs.json` has every tab's fingerprint
+  and the `readerVersion`. Held-back tabs are retried every week.
+- Notation is in `src/data/draft-notation.json`: a shabad has `versions`, a version has
+  `sections`, a section has a taal and one string per cycle ("·" is a beat with nothing
+  typed). It is laid over `shabads.json` at build time, labelled "Draft for class", and
+  drawn by `NotationGrid.astro`. If a shabad is also in the form data, the workbook's
+  version is shown. Form-only notation stays as typed, since its beats aren't known.
+- Guesses in L5F, 68K, ERW and Y6F are in `workbook-tabs.json` with the cells they
+  replace. If those cells change, the sheet wins and the guess goes away.
+- `src/data/first-notated.json` has the date each shabad first got notation. It drives
+  Recently Added and never changes on an edit.
+- **Open:** how to drop the "Draft for class" label once Ustaad ji confirms a shabad.
+- **To confirm:** the Taals tab marks Deepchandi X 2 0 4; the site shows X 2 0 3.
 - `scripts/test-site.mjs` checks the built site (links, counts, notation, taals, search,
   private details). The weekly job runs it before publishing, so a failure publishes nothing.
-- Ada Chautaal is not in the tabla player or the sync. To add a taal, add it to both
-  `taals.js` and `TAALS` in the script.
+- Ada Chautaal has a grid but is not in the tabla player. To add a taal, add it to
+  `taals.js` (player), `src/lib/beat-grid.js` (grid) and `TAALS` in the script.
 - The weekly status commit also counts as repo activity; GitHub pauses scheduled
   jobs in public repos after 60 days without any.
 

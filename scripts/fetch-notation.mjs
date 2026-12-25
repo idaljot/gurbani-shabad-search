@@ -20,6 +20,8 @@ import path from 'node:path';
 
 const BASE_FILE = path.join('src', 'data', 'shabads-base.json');
 const OUT_FILE = path.join('src', 'data', 'shabads.json');
+export const HISTORY_FILE = path.join('src', 'data', 'notation-history.json');
+export const FIRST_FILE = path.join('src', 'data', 'first-notated.json');
 
 // Your published Google Sheet (Form responses), CSV format.
 // The original sheet got corrupted; the form was remapped to a new sheet on
@@ -143,49 +145,76 @@ function hasNotation(n) {
 }
 
 /**
- * Merges notation onto base shabads. If `notation` is null (sheet
- * unreachable/unparseable), falls back to whatever notation each shabad
- * already had in `existingShabads` (the currently-committed shabads.json)
- * instead of wiping it — the one thing this pipeline must never do is
- * produce a notation-less result just because the sheet was briefly
- * unreachable.
+ * Merges the form Sheet onto the base shabads. Notation is never removed: a
+ * shabad, or a field, that the Sheet no longer has keeps what
+ * `existingShabads` (the committed shabads.json) holds. That covers an emptied
+ * Sheet ({}), an unreachable one (null), and a crawl that lost a shabad.
  */
 export function mergeNotation(base, notation, existingShabads = []) {
   const existingMap = new Map(existingShabads.map((s) => [s.shabadId, s]));
+  const known = new Set(base.map((s) => s.shabadId));
+  const dropped = existingShabads.filter((s) => hasNotation(s) && !known.has(s.shabadId));
   let notationCount = 0;
 
-  const shabads = base.map((shabad) => {
-    const source = notation ? notation[shabad.shabadId] : existingMap.get(shabad.shabadId);
+  const shabads = [...base, ...dropped].map((shabad) => {
+    const old = existingMap.get(shabad.shabadId) || {};
+    const fresh = notation?.[shabad.shabadId];
+    const source = hasNotation(fresh) ? fresh : old;
     const notated = hasNotation(source);
     if (notated) notationCount++;
 
     const merged = { ...shabad };
     for (const field of NOTATION_FIELDS) {
-      merged[field] = notated ? (source[field] || null) : null;
+      merged[field] = source[field]?.trim() ? source[field] : old[field] || null;
     }
-    merged.notatedAt = notated ? (source.notatedAt || null) : null;
+    merged.notatedAt = notated ? (source.notatedAt || old.notatedAt || null) : null;
     return merged;
   });
 
   return { shabads, notationCount };
 }
 
+/**
+ * Saves every replaced form notation to the add-only history file, and the day
+ * each newly notated shabad first got its notation.
+ */
+export async function recordChanges(oldShabads, newShabads, now = new Date().toISOString()) {
+  const load = async (file) => JSON.parse(await readFile(file, 'utf-8').catch(() => '{}'));
+  const history = await load(HISTORY_FILE);
+  const first = await load(FIRST_FILE);
+  addChanges(oldShabads, newShabads, history, first, now);
+  await writeFile(HISTORY_FILE, JSON.stringify(history, null, 1) + '\n', 'utf-8');
+  await writeFile(FIRST_FILE, JSON.stringify(first, null, 1) + '\n', 'utf-8');
+}
+
+export function addChanges(oldShabads, newShabads, history, first, now) {
+  const pick = (s) => Object.fromEntries(
+    ['sthayi', 'antara', 'alaap', 'taal', 'tempo', 'key', 'notatedAt'].filter((k) => s[k]).map((k) => [k, s[k]]));
+  const oldMap = new Map(oldShabads.map((s) => [s.shabadId, s]));
+  for (const s of newShabads) {
+    if (!hasNotation(s)) continue;
+    const old = oldMap.get(s.shabadId);
+    if (!hasNotation(old)) first[s.shabadId] ??= now.slice(0, 10);
+    else if (NOTATION_FIELDS.some((f) => (old[f] || null) !== s[f])) {
+      const entries = (history[s.shabadId] ??= []);
+      const notation = pick(old);
+      if (!entries.some((e) => e.source === 'form' && JSON.stringify(e.notation) === JSON.stringify(notation))) {
+        entries.push({ savedAt: now, source: 'form', notation });
+      }
+    }
+  }
+}
+
 async function main() {
   const base = JSON.parse(await readFile(BASE_FILE, 'utf-8'));
 
   const notation = await fetchNotation();
-  let existingShabads = [];
-  if (notation === null) {
-    console.warn('Falling back to existing notation in src/data/shabads.json (if any).');
-    try {
-      existingShabads = JSON.parse(await readFile(OUT_FILE, 'utf-8'));
-    } catch {
-      console.warn('No previous file to fall back to; notation will be empty this run.');
-    }
-  }
+  if (notation === null) console.warn('Keeping the existing notation in src/data/shabads.json.');
+  // Without this file nothing can be kept, so failing to read it stops the run.
+  const existingShabads = JSON.parse(await readFile(OUT_FILE, 'utf-8'));
 
   const { shabads, notationCount } = mergeNotation(base, notation, existingShabads);
-
+  await recordChanges(existingShabads, shabads);
   await writeFile(OUT_FILE, JSON.stringify(shabads), 'utf-8');
 
   console.log(`\nDone. Wrote ${shabads.length} shabads to ${OUT_FILE}`);

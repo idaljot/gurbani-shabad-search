@@ -1,9 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import shabads from '../data/all-shabads.js';
+import { hasNotation, longDate } from '../data/apply-drafts.js';
 
 const records = shabads
-  .filter((s) => Boolean(s.sthayi || s.antara || s.taal))
+  .filter(hasNotation)
   .map((s) => ({
     id: s.shabadId,
     source: s.source || 'Guru Granth Sahib Ji',
@@ -12,9 +13,10 @@ const records = shabads
     writer: s.writer,
     preview: s.previewLine || s.firstLine || '',
     taal: s.taal || null,
-    notatedAt: s.notatedAt || null,
+    firstNotated: s.firstNotated || '',
+    added: s.firstNotated ? longDate(s.firstNotated) : '',
   }))
-  .sort((a, b) => new Date(b.notatedAt || 0) - new Date(a.notatedAt || 0));
+  .sort((a, b) => b.firstNotated.localeCompare(a.firstNotated));
 
 const raags = [...new Set(records.map((s) => s.raag))].sort();
 const taals = [...new Set(records.map((s) => s.taal).filter(Boolean))].sort();
@@ -22,7 +24,7 @@ const taals = [...new Set(records.map((s) => s.taal).filter(Boolean))].sort();
 <Layout title="All Notated Shabads · Shabad Notes">
   <p class="back"><a href="/">&larr; Back to search</a></p>
   <h1>All Notated Shabads</h1>
-  <p class="subtitle">{records.length} shabads with sur &amp; taal notation</p>
+  <p class="subtitle">{records.length} shabads with sur &amp; taal notation, newest first</p>
   <p class="subtitle"><a href="/workbook/">Add a shabad through the class workbook</a></p>
 
   <div id="filters">
@@ -70,6 +72,7 @@ const taals = [...new Set(records.map((s) => s.taal).filter(Boolean))].sort();
           '<span>' + s.raag + '</span>' +
           '<span>' + s.writer + '</span>' +
           (s.taal ? '<span class="taal">' + s.taal + '</span>' : '') +
+          (s.added ? '<span>Added ' + s.added + '</span>' : '') +
           '</div></a></li>')
         .join('');
     }

@@ -1,5 +1,6 @@
 # Weekly: class workbook -> draft notation -> live site (Cloudflare Pages
-# deploys every push to main). Runs unattended by the owner's choice; see
+# deploys every push to main). Any failing step stops the job before anything
+# is published. Runs unattended by the owner's choice; see
 # scripts/sync_workbook.py for what it will and will not publish.
 # The workbook link is the repository secret WORKBOOK_URL.
 name: Sync class workbook
@@ -31,15 +32,17 @@ jobs:
       - run: python3 scripts/sync_workbook.py
         env:
           WORKBOOK_URL: ${{ secrets.WORKBOOK_URL }}
+      - run: python3 scripts/check_no_loss.py
       # A result that does not build, or breaks a site rule, never reaches main.
       - run: npm ci
       - run: npm run build
+      - run: node --test scripts/test-notation.mjs
       - run: node scripts/test-site.mjs
       - name: Publish
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/data/draft-notation.json src/data/workbook-status.json
+          git add src/data/draft-notation.json src/data/workbook-status.json src/data/notation-history.json src/data/first-notated.json data/workbook-tabs.json
           git diff --cached --quiet && exit 0
           git commit -m 'Weekly workbook sync'
           git pull --rebase origin main

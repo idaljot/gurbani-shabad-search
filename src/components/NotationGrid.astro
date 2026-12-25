@@ -1,0 +1,163 @@
+---
+// One version of a shabad's notation on beat grids, as typed in its workbook tab.
+import { beatsOf, readCell, readWords, thekasFor } from '../lib/beat-grid.js';
+
+const { version, title } = Astro.props;
+const LABELS = { sthayi: 'Sthayi', antara: 'Antara' };
+const taals = [...new Set(version.sections.map((s) => s.taal))];
+
+// Every row of the grid is one or two halves. They sit side by side, and on a
+// phone a long cycle's second half drops below its first.
+const halves = (list) => (list.length > 8
+  ? [list.slice(0, list.length / 2), list.slice(list.length / 2)]
+  : [list]);
+
+const sections = version.sections.map((s) => {
+  const beats = beatsOf(s.taal);
+  return {
+    ...s,
+    beats,
+    long: beats.length > 8,
+    head: halves(beats.map((b, i) => ({ ...b, bol: thekasFor(s.taal, version)[0]?.[i] || '' }))),
+    rows: s.cycles.map((line, r) => {
+      const words = readWords(s.words?.[r]);
+      return {
+        words: Boolean(words),
+        halves: halves(line.split(' ').map((raw, i) => ({ ...beats[i], raw, ...readCell(raw), word: words?.[i] || '' }))),
+      };
+    }),
+  };
+});
+const more = taals.flatMap((taal) => thekasFor(taal, version).slice(1).map((bols) => (
+  { taal, halves: halves(beatsOf(taal).map((b, i) => ({ ...b, bol: bols[i] }))) })));
+---
+<div class="version" data-version={version.label || version.tab}>
+  {title && <h3>{title}</h3>}
+  {sections.map((s) => (
+    <div class:list={['block', { long: s.long }]} data-kind={s.kind} data-taal={s.taal}>
+      <p class="block-label">
+        {LABELS[s.kind]}{s.label && ` ${s.label}`} <span class="block-taal">{s.taal}</span>
+      </p>
+      <div class="grid" style={`--half:${s.head[0].length}`}>
+        <div class="row head">
+          {s.head.map((half) => (
+            <div class="half">
+              {half.map((b) => (
+                <div class:list={['beat', { vibhag: b.starts, sam: b.n === 1 }]}>
+                  <span class="num">{b.n}</span>
+                  <span class="mark">{b.mark}</span>
+                  {s.head[0][0].bol && <span class="bol">{b.bol}</span>}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        {s.rows.map((row) => (
+          <div class="row cycle">
+            {row.halves.map((half) => (
+              <div class:list={['half', { empty: half.every((b) => !b.notes.length) }]}>
+                {half.map((b) => (
+                  <div class:list={['beat', { vibhag: b.starts, sam: b.n === 1 }]} data-beat={b.n} data-cell={b.raw}>
+                    <span class="num fold" aria-hidden="true">{b.n}</span>
+                    <span class:list={['cell', `n${b.notes.length}`, { shared: b.notes.length > 1 }]}>
+                      {b.star === 'before' && <i>*</i>}{b.notes.map((n) => (
+                        <b class:list={{ komal: n.komal, teevra: n.teevra, low: n.low, high: n.high }} title={n.name}>{n.letter}</b>
+                      ))}{b.star === 'after' && <i>*</i>}
+                    </span>
+                    {row.words && <span class="word">{b.word}</span>}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+  {more.length > 0 && (
+    <details class="thekas">
+      <summary>{more.length === 1 ? '1 more theka' : `${more.length} more thekas`}</summary>
+      {more.map((t) => (
+        <div class:list={['grid', { long: t.halves.length > 1 }]} style={`--half:${t.halves[0].length}`}>
+          <div class="row head">
+            {t.halves.map((half) => (
+              <div class="half">
+                {half.map((b) => <div class:list={['beat', { vibhag: b.starts }]}><span class="bol">{b.bol}</span></div>)}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </details>
+  )}
+</div>
+
+<style>
+  .version + .version { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ecdcc4; }
+  h3 { margin: 0 0 0.75rem; font-size: 1.1rem; font-family: var(--font-heading); }
+  .block { margin-bottom: 1.5rem; }
+  .block-label { margin: 0 0 0.4rem; font-size: 0.95rem; font-weight: 600; color: var(--accent); }
+  .block-taal { font-weight: 400; color: var(--muted); margin-left: 0.35rem; }
+
+  .grid { background: #fffdf9; border: 1px solid #dcc9a9; border-radius: 6px; overflow: hidden; }
+  .row { display: flex; }
+  .row + .row { border-top: 1px solid #ecdcc4; }
+  .half { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(var(--half), minmax(0, 1fr)); }
+  .beat {
+    min-width: 0; display: flex; flex-direction: column; align-items: center;
+    padding: 0.15rem 0; border-left: 1px solid transparent;
+  }
+  .beat.vibhag { border-left-color: #b98d52; }
+  .half:first-child .beat:first-child { border-left-color: transparent; }
+  .beat.sam { background: #f8e8cf; }
+  .head { background: #f7eddc; }
+  .head .beat { justify-content: flex-start; line-height: 1.35; }
+  .num { font-size: 0.72rem; color: var(--muted); }
+  .mark { font-size: 0.85rem; font-weight: 600; color: var(--accent); min-height: 1.35em; }
+  .bol { font-family: var(--font-gurmukhi); font-size: 0.85rem; white-space: nowrap; }
+  .fold { display: none; }
+
+  .cell {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    height: 2.9rem; font-size: 1.15rem; white-space: nowrap;
+  }
+  .cell.n3 { font-size: 0.95rem; }
+  .cell.n4 { font-size: 0.8rem; }
+  .cell i { font-style: normal; color: var(--accent); }
+  /* Marks hang off a box of exactly one line, so they stay clear of each other:
+     komal line, then the lower-octave dot, then the curve for a shared beat. */
+  .cell b { position: relative; font-weight: 500; line-height: 1.2; padding: 0 0.04em; }
+  .cell b { border-bottom: 2px solid transparent; }
+  .cell b.komal { border-bottom-color: currentColor; }
+  .cell b.high::before, .cell b.low::before {
+    content: ''; position: absolute; left: 50%; width: 4px; height: 4px; margin-left: -2px;
+    border-radius: 50%; background: currentColor;
+  }
+  .cell b.high::before { top: -4px; }
+  .cell b.low::before { bottom: -8px; }
+  .cell b.teevra::after {
+    content: ''; position: absolute; left: 50%; top: -5px; width: 2px; height: 7px;
+    margin-left: -1px; background: currentColor;
+  }
+  .cell b.teevra.high::before { top: -11px; }
+  .cell.shared::after {
+    content: ''; position: absolute; left: 6%; right: 6%; bottom: 1px; height: 5px;
+    border: 1.5px solid var(--accent); border-top: 0; border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  }
+  .cell.shared:has(.low)::after { bottom: -4px; }
+  .word { font-family: var(--font-gurmukhi); font-size: 0.85rem; color: var(--muted); padding-bottom: 0.2rem; min-height: 1.4em; }
+
+  .thekas summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+  .thekas .grid { margin-top: 0.5rem; }
+
+  @media (max-width: 700px) {
+    .long .row, .long.grid .row { flex-direction: column; }
+    .long .half + .half { border-top: 1px dashed #dcc9a9; }
+    .long .half.empty { display: none; }
+    .long .half.empty + .half { border-top: 0; }
+    .long .cycle .fold { display: block; line-height: 1.1; }
+    .long .row + .row { border-top: 2px solid #dcc9a9; }
+    /* folded, the second half starts its own line */
+    .long .half:last-child .beat:first-child { border-left-color: transparent; }
+  }
+</style>

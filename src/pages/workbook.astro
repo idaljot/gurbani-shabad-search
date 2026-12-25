@@ -5,8 +5,8 @@ import status from '../data/workbook-status.json';
 const checked = new Date(status.checkedAt).toLocaleDateString('en-CA', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/Edmonton',
 });
-const added = status.tabs.filter((t) => !t.reason);
-const skipped = status.tabs.filter((t) => t.reason);
+const added = status.tabs.filter((t) => t.ids.length);
+const waiting = status.tabs.filter((t) => !t.ids.length);
 ---
 <Layout title="Class Workbook · Shabad Notes">
   <p class="back"><a href="/notated/">&larr; All notated shabads</a></p>
@@ -15,21 +15,30 @@ const skipped = status.tabs.filter((t) => t.reason);
 
   <h2>Adding a shabad</h2>
   <ol>
-    <li>Copy a tab that is already set up and give the copy a new name.</li>
-    <li>In a row above Sthayi, paste the link to the shabad's page on this site. <a href="/">Search</a> to find it.</li>
-    <li>Keep one taal, with its row of beat numbers. Add the tempo as "115 bpm" if you know it.</li>
-    <li>Keep the "Sthayi" and "Antara" labels, one of each.</li>
-    <li>Put one beat in each cell, using the marks from the Mapping tab.</li>
+    <li>Copy a tab that is already set up and give the copy the shabad's name.</li>
+    <li>In a row above Sthayi, paste the link to the shabad's page on this site. <a href="/">Search</a> to find it. Without a link, the site looks for the shabad by its title.</li>
+    <li>Keep the taal and its row of beat numbers above the notes. Add the tempo as "115 bpm" if you know it.</li>
+    <li>Label the parts "Sthayi" and "Antara". A second Sthayi starts another version. If a part has its own taal, write the taal beside its label.</li>
+    <li>Put one beat in each cell, under its beat number, using the marks from the Mapping tab.</li>
   </ol>
-  <p>A tab that can't be read exactly is skipped, and the reason is listed here.</p>
+  <p>Edits show here after the next Sunday. Notation already on the site is never removed: if a tab is deleted or can't be read, the last saved copy stays.</p>
 
-  <h2>Not on the site ({skipped.length})</h2>
-  <ul>{skipped.map((t) => <li><strong>{t.tab}</strong>: {t.reason}</li>)}</ul>
+  <h2>Not on the site yet ({waiting.length})</h2>
+  <ul id="waiting">
+    {waiting.map((t) => (
+      <li><strong>{t.tab.trim()}</strong>{t.shabads && <> (<a href={`/shabad/${t.shabads[0]}/`}>{t.shabads[0]}</a>)</>}: {[t.reason, ...(t.problems || [])].filter(Boolean).join(' ')}</li>
+    ))}
+  </ul>
 
   <h2>On the site ({added.length})</h2>
-  <ul>
+  <ul id="added">
     {added.map((t) => (
-      <li>{t.tab}: {t.ids.map((id, i) => <>{i > 0 && ', '}<a href={`/shabad/${id}/`}>{id}</a></>)}</li>
+      <li>
+        {t.tab.trim()}: {t.ids.map((id, i) => <>{i > 0 && ', '}<a href={`/shabad/${id}/`}>{id}</a></>)}
+        {t.title && <p class="more"><strong>Matched by title</strong> to {t.title} If that is wrong, paste the right shabad's link in the tab.</p>}
+        {t.reason && <p class="more"><strong>Showing the last saved copy.</strong> {t.reason}</p>}
+        {(t.problems || []).map((p) => <p class="more">{p}</p>)}
+      </li>
     ))}
   </ul>
 
@@ -38,6 +47,7 @@ const skipped = status.tabs.filter((t) => t.reason);
     .back a { text-decoration: none; font-size: 0.9rem; }
     a { color: var(--accent); }
     h2 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+    .more { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
     li { margin: 0.3rem 0; overflow-wrap: anywhere; }
   </style>
 </Layout>

@@ -17,7 +17,8 @@ A Gurbani kirtan notation & search site (Astro static site, no backend), built a
 
 - `npm run dev` — local dev (auto-builds the search index)
 - `npm run build` — production build (auto-builds the search index)
-- `npm test` — site rules and workbook sync tests; run `npm run build` first
+- `npm test` — sync, notation and site rules; run `npm run build` first
+- `WORKBOOK_URL=... python3 scripts/sync_workbook.py --dry-run` — what the weekly sync would do
 - `npm run fetch-base` / `fetch-notation` / `fetch-data` — data crawls
 - `npm run publish-notation` — publish reviewed notation
 - `npm run build-search-index` — rebuild search index
@@ -40,9 +41,16 @@ A Gurbani kirtan notation & search site (Astro static site, no backend), built a
   - When a change needs review, the Cloudflare preview link is already posted on
     the PR — share it with the reviewer.
 - **Weekly workbook sync is unattended** (owner's decision, 2026-12-24).
-  `.github/workflows/sync-workbook.yml` commits drafts straight to `main` every
-  Sunday. It must stay strict: skip a tab with a reason, never guess, never
-  touch `shabads.json`. Run `python3 scripts/test_sync_workbook.py` after edits.
+  `.github/workflows/sync-workbook.yml` commits class drafts straight to `main`
+  every Sunday. It must stay strict: hold a tab back with a reason, never invent
+  a note or a beat, never write `shabads.json`.
+- **Never delete notation, always update it** (2026-12-25). Nothing that happens
+  in the workbook or the form Sheet may remove notation from the site; edits
+  replace it, and the old copy goes to `src/data/notation-history.json`
+  (add-only, never shown). `scripts/check_no_loss.py` must pass before publishing.
+- **After changing how tabs are read or matched, raise `READER_VERSION`** in
+  `scripts/sync_workbook.py`. Unchanged tabs are skipped, so without it the
+  change never reaches them.
 - **Never guess notation.** Human-gated decisions (e.g. the Ma swar convention)
   must be confirmed by Ustaad ji before encoding — leave them open, don't invent.
 - Keep the crawl (infrequent) decoupled from notation merging, with a
