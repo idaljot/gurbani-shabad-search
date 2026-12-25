@@ -35,28 +35,6 @@ const browsableRaags = Object.keys(RAAGS)
     first letter of each word (like SikhiToTheMax)
   </p>
 
-  {recent.length > 0 && (
-    <section id="recently-added">
-      <h2>Recently Added</h2>
-      <ul>
-        {recent.slice(0, 5).map((s) => (
-          <li><a href={`/shabad/${s.id}/`}>{s.preview}</a> <time datetime={s.firstNotated}>{longDate(s.firstNotated)}</time></li>
-        ))}
-      </ul>
-      {recent.length > 5 && (
-        <details>
-          <summary>{recent.length - 5} more from the same week</summary>
-          <ul>
-            {recent.slice(5).map((s) => (
-              <li><a href={`/shabad/${s.id}/`}>{s.preview}</a> <time datetime={s.firstNotated}>{longDate(s.firstNotated)}</time></li>
-            ))}
-          </ul>
-        </details>
-      )}
-      <a class="view-all-link" href="/notated/">View all {notatedCount} notated shabads &rarr;</a>
-    </section>
-  )}
-
   <div id="controls">
     <div id="search-wrap">
       <input
@@ -99,6 +77,28 @@ const browsableRaags = Object.keys(RAAGS)
       <button id="clear-filters" type="button">Clear</button>
     </div>
   </div>
+
+  {recent.length > 0 && (
+    <section id="recently-added">
+      <h2>Recently Added</h2>
+      <ul>
+        {recent.slice(0, 5).map((s) => (
+          <li><a href={`/shabad/${s.id}/`}>{s.preview}</a> <time datetime={s.firstNotated}>{longDate(s.firstNotated)}</time></li>
+        ))}
+      </ul>
+      {recent.length > 5 && (
+        <details>
+          <summary>{recent.length - 5} more from the same week</summary>
+          <ul>
+            {recent.slice(5).map((s) => (
+              <li><a href={`/shabad/${s.id}/`}>{s.preview}</a> <time datetime={s.firstNotated}>{longDate(s.firstNotated)}</time></li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <a class="view-all-link" href="/notated/">View all {notatedCount} notated shabads &rarr;</a>
+    </section>
+  )}
 
   <div id="homepage-sections">
     <section id="browse-raag">
