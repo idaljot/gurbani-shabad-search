@@ -1,173 +1,253 @@
 {
-  "checkedAt": "2026-12-24T23:55:52.000Z",
-  "tabs": [
-    {
-      "tab": "Dhanasari Shaan",
-      "ids": [],
-      "reason": "No Shabad ID. Add a row above Sthayi with a link to the shabad's page on this site."
-    },
-    {
-      "tab": "Anndhe jeevna veechar",
-      "ids": [
-        "9KX"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "7 Nanak Je vich rupa hoe",
-      "ids": [
-        "R4V",
-        "R0X",
-        "KG9"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "8 DN Kal Meh Ram Naam Saar",
-      "ids": [
-        "L5F"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "10 DN Se Dhanwant Har Naam Liv ",
-      "ids": [
-        "PHG"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "9 Dn - Kaisi Aarti",
-      "ids": [
-        "Y6F"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Koi Kar Saach Milo",
-      "ids": [
-        "ZVF"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "GB - 1 -Kaho Benanti",
-      "ids": [
-        "ERW"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "GB - 3 - So Sukhdata",
-      "ids": [
-        "68K"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "GB - 4 - Parbhram Parmeshar Dha",
-      "ids": [
-        "QSM"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Soohi- x - Prem Ras  Rasak",
-      "ids": [],
-      "reason": "No Shabad ID. Add a row above Sthayi with a link to the shabad's page on this site."
-    },
-    {
-      "tab": "GB - 2 -Sab Jag Sacha",
-      "ids": [
-        "9MV"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Sab jag sacha",
-      "ids": [],
-      "reason": "No Shabad ID. Add a row above Sthayi with a link to the shabad's page on this site."
-    },
-    {
-      "tab": "Gaund - Sab Karta Sab Bhugta",
-      "ids": [
-        "QTR"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Mohe Bhairaag Bhaio",
-      "ids": [
-        "CL3"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Jap man Sat naam",
-      "ids": [
-        "J60"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Bahuta Bolan Jhakhan Hoye",
-      "ids": [
-        "3UA"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "5 Sun Maan Andhe",
-      "ids": [
-        "LX8"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "MereShah",
-      "ids": [
-        "K14"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Sahib Mera Neet Nava",
-      "ids": [
-        "25S"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Sheet2",
-      "ids": [],
-      "reason": "No Shabad ID. Add a row above Sthayi with a link to the shabad's page on this site."
-    },
-    {
-      "tab": "Sheet1",
-      "ids": [],
-      "reason": "No Shabad ID. Add a row above Sthayi with a link to the shabad's page on this site."
-    },
-    {
-      "tab": "Tu Mere Lalan",
-      "ids": [
-        "JGA"
-      ],
-      "reason": null
-    },
-    {
-      "tab": "Sheet3",
-      "ids": [],
-      "reason": "No Shabad ID. Add a row above Sthayi with a link to the shabad's page on this site."
-    },
-    {
-      "tab": "Sheet4",
-      "ids": [],
-      "reason": "No Shabad ID. Add a row above Sthayi with a link to the shabad's page on this site."
-    },
-    {
-      "tab": "Sheet5",
-      "ids": [],
-      "reason": "No Shabad ID. Add a row above Sthayi with a link to the shabad's page on this site."
-    }
-  ]
+ "checkedAt": "2026-12-25T07:20:02.000Z",
+ "tabs": [
+  {
+   "tab": "Dhanasari Shaan",
+   "ids": [],
+   "reason": "No shabad found from the title. Paste the link to the shabad's page above the notes. It has several groups of rows but no \"Antara\" label, so the sections can't be told apart."
+  },
+  {
+   "tab": "Anndhe jeevna veechar",
+   "ids": [
+    "9KX"
+   ],
+   "reason": null,
+   "shabads": [
+    "9KX"
+   ]
+  },
+  {
+   "tab": "7 Nanak Je vich rupa hoe",
+   "ids": [
+    "R4V",
+    "R0X",
+    "KG9"
+   ],
+   "reason": null,
+   "shabads": [
+    "R4V",
+    "R0X",
+    "KG9"
+   ]
+  },
+  {
+   "tab": "8 DN Kal Meh Ram Naam Saar",
+   "ids": [
+    "L5F"
+   ],
+   "reason": null,
+   "shabads": [
+    "L5F"
+   ]
+  },
+  {
+   "tab": "10 DN Se Dhanwant Har Naam Liv ",
+   "ids": [
+    "PHG"
+   ],
+   "reason": null,
+   "shabads": [
+    "PHG"
+   ]
+  },
+  {
+   "tab": "11 DN Gurmukh Har Ras Chakhe Ko",
+   "ids": [
+    "PG7"
+   ],
+   "reason": null,
+   "shabads": [
+    "PG7"
+   ]
+  },
+  {
+   "tab": "9 Dn - Kaisi Aarti",
+   "ids": [
+    "Y6F"
+   ],
+   "reason": null,
+   "shabads": [
+    "Y6F"
+   ]
+  },
+  {
+   "tab": "Koi Kar Saach Milo",
+   "ids": [
+    "ZVF"
+   ],
+   "reason": null,
+   "shabads": [
+    "ZVF"
+   ],
+   "problems": [
+    "Rows 4 to 10: needs beat numbers."
+   ]
+  },
+  {
+   "tab": "GB - 1 -Kaho Benanti",
+   "ids": [
+    "ERW"
+   ],
+   "reason": null,
+   "shabads": [
+    "ERW"
+   ]
+  },
+  {
+   "tab": "GB - 3 - So Sukhdata",
+   "ids": [
+    "68K"
+   ],
+   "reason": null,
+   "shabads": [
+    "68K"
+   ]
+  },
+  {
+   "tab": "GB - 4 - Parbhram Parmeshar Dha",
+   "ids": [
+    "QSM"
+   ],
+   "reason": null,
+   "shabads": [
+    "QSM"
+   ]
+  },
+  {
+   "tab": "Soohi- x - Prem Ras  Rasak",
+   "ids": [],
+   "reason": "No shabad found from the title. Paste the link to the shabad's page above the notes."
+  },
+  {
+   "tab": "GB - 2 -Sab Jag Sacha",
+   "ids": [
+    "9MV"
+   ],
+   "reason": null,
+   "shabads": [
+    "9MV"
+   ]
+  },
+  {
+   "tab": "Sab jag sacha",
+   "ids": [
+    "9MV"
+   ],
+   "reason": null,
+   "shabads": [
+    "9MV"
+   ]
+  },
+  {
+   "tab": "Gaund - Sab Karta Sab Bhugta",
+   "ids": [
+    "QTR"
+   ],
+   "reason": null,
+   "shabads": [
+    "QTR"
+   ]
+  },
+  {
+   "tab": "Mohe Bhairaag Bhaio",
+   "ids": [
+    "CL3"
+   ],
+   "reason": null,
+   "shabads": [
+    "CL3"
+   ]
+  },
+  {
+   "tab": "Jap man Sat naam",
+   "ids": [
+    "J60"
+   ],
+   "reason": null,
+   "shabads": [
+    "J60"
+   ]
+  },
+  {
+   "tab": "Bahuta Bolan Jhakhan Hoye",
+   "ids": [
+    "3UA"
+   ],
+   "reason": null,
+   "shabads": [
+    "3UA"
+   ]
+  },
+  {
+   "tab": "5 Sun Maan Andhe",
+   "ids": [
+    "LX8"
+   ],
+   "reason": null,
+   "shabads": [
+    "LX8"
+   ]
+  },
+  {
+   "tab": "MereShah",
+   "ids": [
+    "K14"
+   ],
+   "reason": null,
+   "shabads": [
+    "K14"
+   ]
+  },
+  {
+   "tab": "Sahib Mera Neet Nava",
+   "ids": [
+    "25S"
+   ],
+   "reason": null,
+   "shabads": [
+    "25S"
+   ],
+   "problems": [
+    "Rows 38 to 39: not under a \"Sthayi\" or \"Antara\" label."
+   ]
+  },
+  {
+   "tab": "Sheet2",
+   "ids": [],
+   "reason": "No shabad found from the title. Paste the link to the shabad's page above the notes. It needs beat numbers: a row 1, 2, 3 ... above the notes."
+  },
+  {
+   "tab": "Sheet1",
+   "ids": [],
+   "reason": "No shabad found from the title. Paste the link to the shabad's page above the notes."
+  },
+  {
+   "tab": "Tu Mere Lalan",
+   "ids": [
+    "JGA"
+   ],
+   "reason": null,
+   "shabads": [
+    "JGA"
+   ]
+  },
+  {
+   "tab": "Sheet3",
+   "ids": [],
+   "reason": "No shabad found from the title. Paste the link to the shabad's page above the notes."
+  },
+  {
+   "tab": "Sheet4",
+   "ids": [],
+   "reason": "It needs beat numbers: a row 1, 2, 3 ... above the notes.",
+   "shabads": [
+    "K57"
+   ]
+  },
+  {
+   "tab": "Sheet5",
+   "ids": [],
+   "reason": "No shabad found from the title. Paste the link to the shabad's page above the notes. It needs beat numbers: a row 1, 2, 3 ... above the notes."
+  }
+ ]
 }

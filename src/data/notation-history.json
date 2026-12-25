@@ -1,0 +1,351 @@
+{
+ "9KX": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "(MP)(nS')(R'S')(nS') nDPP\nggMM PPPP\ngggg RRSS\n(MP)(nS')(S'n)(DP) (S'n)(DP)(Mg)(RS)",
+    "antara": "nnnn MMPP\nnn(nn)(nn) S'S'S'S'\nR'R'R'R' R'R'R'R'\nnnnn S'S'S'S'\ng'g'g'g' R'R'R'R'\nnnnn S'S'S'S'\nnnnn DDPP\n(gP)(DP)(S'n)(DP) (S'n)(DP)(Mg)(RS)",
+    "taal": "Teentaal",
+    "tempo": "150",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The sthayi and antara both start on beat 9.",
+     "Guess: the sheet does not label the sections, so they are split where it leaves a blank row."
+    ]
+   }
+  }
+ ],
+ "R4V": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "S'S'S'S' nDPP ggMM PPPP\nggRR SSSS (gP)(Dn)(S'n)(DP) (S'n)(DP)(Mg)(RS)\ngPDn S'S'S'S'",
+    "antara": "PPPP gMPP nnnn S'S'S'S'\nR'R'R'R' R'R'R'R' nnnn S'S'S'S'\ng'g'g'g' R'R'R'R' nnnn S'S'S'S'\nS'S'S'S' nDPP ggRR SSSS",
+    "taal": "Teentaal",
+    "tempo": "150",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The last sthayi line starts on beat 9."
+    ]
+   }
+  }
+ ],
+ "R0X": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "S'S'S'S' nDPP ggMM PPPP\nggRR SSSS (gP)(Dn)(S'n)(DP) (S'n)(DP)(Mg)(RS)\ngPDn S'S'S'S'",
+    "antara": "PPPP gMPP nnnn S'S'S'S'\nR'R'R'R' R'R'R'R' nnnn S'S'S'S'\ng'g'g'g' R'R'R'R' nnnn S'S'S'S'\nS'S'S'S' nDPP ggRR SSSS",
+    "taal": "Teentaal",
+    "tempo": "150",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "Guess: uses the Nanak Je Vich Rupa Hoe notation, because the sheet lists this shabad on the same tab.",
+     "The last sthayi line starts on beat 9."
+    ]
+   }
+  }
+ ],
+ "KG9": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "S'S'S'S' nDPP ggMM PPPP\nggRR SSSS (gP)(Dn)(S'n)(DP) (S'n)(DP)(Mg)(RS)\ngPDn S'S'S'S'",
+    "antara": "PPPP gMPP nnnn S'S'S'S'\nR'R'R'R' R'R'R'R' nnnn S'S'S'S'\ng'g'g'g' R'R'R'R' nnnn S'S'S'S'\nS'S'S'S' nDPP ggRR SSSS",
+    "taal": "Teentaal",
+    "tempo": "150",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "Guess: uses the Nanak Je Vich Rupa Hoe notation, because the sheet lists this shabad on the same tab.",
+     "The last sthayi line starts on beat 9."
+    ]
+   }
+  }
+ ],
+ "L5F": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "MPS'S' nDPP\nMMMM PPPP\nnnnn nnnn\nDDDD PPPP\nS'S'S'S' nDPP\nggRR SSSS",
+    "antara": "S'S'S'S' nnS'S'\nS'S'S'S' nnS'S'\ng'g'g'g' R'R'R'R'\nnnnn S'S'S'S'\nS'S'S'S' S'S'S'S'\nnnDD PPPP\nnnnn DDPP\nggRR SSSS",
+    "taal": "Kaherva",
+    "tempo": "115",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "Guess: antara line 3 is sung in the upper octave (g'g'g'g'). The sheet has gggg."
+    ]
+   }
+  }
+ ],
+ "PHG": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "SS\n(.P.n).nSS RRRR\n.n.n.n.n SSRR\nSSSS SS\ngggg gggg\nRRRR SSSS\n.n.n.n.n SSSS\nRRRR SS",
+    "antara": "S'S'S'S' nnS'S'\nS'S'S'S' nnS'S'\ng'g'g'g' R'R'R'R'\nnnnn S'S'S'S'\nS'S'S'S' S'S'S'S'\nnnDD PPPP\nnnnn DDPP\nggRR SSSS",
+    "taal": "Kaherva",
+    "tempo": "115",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The sthayi starts on beat 7 (SS).",
+     "Guess: antara line 3 is sung in the upper octave (g'g'g'g'). The sheet has gggg.",
+     "The antara is identical to Kal Meh Ram Naam Saar in the sheet, so it may be a leftover copy."
+    ]
+   }
+  }
+ ],
+ "Y6F": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "S'S'S' (S'n)D PP\ngMM PP PP\nMMM PP PP\nggR .n.n SS\nS'S'S' S'S' S'S'\nnnn DD PP",
+    "antara": "PPP nn nP\n(PS')S'S' nn S'S'\ng'g'g' R'R' R'R'\nnnn S'S' S'S'\nPPP nn nP\n(PS')S'S' nn S'S'\nnnn DP PP\nggR SS SS",
+    "taal": "Rupak",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "Guess: sthayi line 4 has .n.n. The sheet has nn.",
+     "Guess: the antara is not labelled in the sheet, so it is split at the blank row."
+    ]
+   }
+  }
+ ],
+ "ZVF": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": ".n.n.n.n SSSS\nRRRR .n.nSS\ngggg RRRR\n.n.n.n.n SSSS",
+    "antara": "S'S'S'S' S'S'S'S'\nnnDD PPPP\nPR'R'R' R'R'R'R'\nnnnn S'S'S'S'\nS'S'S'S' S'S'S'S'\nnnDD PPPP\nMMMM ggRR\n.n.n.n.n SSSS",
+    "taal": "Kaherva",
+    "tempo": "115",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": []
+   }
+  }
+ ],
+ "ERW": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "GmDN\nS'S'S'S' NNDD\nmmGG\nmmmm\nGGGG rrrr\nSSSS\n.D.D.N.N SSSS\nrrGG rrSS\nrGrS*",
+    "antara": "S'S'S'S' NNDD\nNNr'r' S'S'S'S'\nS'S'S'S' NNDD\nNNr'r' S'S'S'S'\nG'G'G'G' G'G'G'G'\nr'r'G'G' r'r'S'S'\nDDDD mmGG\nrrGG rrSS",
+    "taal": "Kaherva",
+    "tempo": "115",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The sthayi starts on beat 5 (GmDN).",
+     "Guess: sthayi line 7 has .N.N. The sheet has NN.",
+     "The * is copied from the sheet; its meaning is not known."
+    ]
+   }
+  }
+ ],
+ "68K": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": ".D.D.N.N SSSS\nrrGG rrSS\nGGGG GGGG\nmmGG rrSS",
+    "antara": "GGmm DDNN\nS'S'S'S' NNS'S'\nDDNN S'S'r'r'\nG'G'r'r' S'S'S'S'\nGGmm DDNN\nS'S'S'S' NNS'S'\nDDDD mmGG\nrrGG rrSS",
+    "taal": "Kaherva",
+    "tempo": "115",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "Guess: sthayi line 1 is .D.D.N.N SSSS. The sheet has .D.DNN S'S'S'S'."
+    ]
+   }
+  }
+ ],
+ "QSM": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "GGGG GGGG\nmGrr SSSS\nNNNN DDmm\nrGrG rrSS",
+    "antara": "GGmm DDNN\nS'S'S'S' NNS'S'\nDDNN S'S'r'r'\nG'G'r'r' S'S'S'S'\nGGmm DDNN\nS'S'S'S' NNS'S'\nDDDD mmGG\nrrGG rrSS",
+    "taal": "Kaherva",
+    "tempo": "150",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "This differs from the version already on the site."
+    ]
+   }
+  },
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "form",
+   "notation": {
+    "sthayi": "GGGGGGG mmGG rr SS\n.D.N SS rG rS",
+    "antara": "S'S'ND Dr'S'S'\nG'G'G'G' r'G'r'S'\nS'S'ND Dr'S'S'\nDDmG rGrS",
+    "notatedAt": "2026-11-01T20:00:00.000Z"
+   }
+  }
+ ],
+ "9MV": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "GmDN S'S'S'S'\nDDNN r'r'S'S'\nDDDD mmGG\nrrGG rrSS",
+    "antara": "S'S'S'S' NNDD\nNNr'r' S'S'S'S'\nS'S'S'S' NNDD\nNNr'r' S'S'S'S'\nG'G'G'G' G'G'G'G'\nr'r'G'G' r'r'S'S'\nDDDD mmGG\nrrGG rrSS",
+    "taal": "Kaherva",
+    "tempo": "115",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The sheet has two versions with different sthayis. This is the one from the tab \"GB - 2\"."
+    ]
+   }
+  }
+ ],
+ "CL3": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "NNDD\nNNPP MMMM\nPPPP NNDD\nNNNN\n*NNNN\nPPPP MMMM\nGGRR SSSS\n*SSSS",
+    "antara": "PPPP NDNN\nS'S'S'S' S'S'S'S'\nR'R'R'R' R'R'R'R'\nG'G'R'R' S'S'S'S'\nPPPP NDNN\nS'S'S'S' S'S'S'S'\nNNDD NNPP\nMMMM PPPP\n*PPPP",
+    "taal": "Kaherva",
+    "tempo": "135",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The sthayi starts on beat 5 (NNDD).",
+     "This differs slightly from the version already on the site.",
+     "The * is copied from the sheet; its meaning is not known."
+    ]
+   }
+  },
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "form",
+   "notation": {
+    "sthayi": "NNDN -> PPPP (2 cycles)\nMMMM PPPP -> (NN)(NN)(DD)(DD) NNNN *NNNN(2 cycles)\n*1st beat\nPPPP MMMM GGRR SSSS\nPPPP MMMM GGRR SSSS *SSSS",
+    "antara": "PPPP NDNN S'S'S'S' S'S'S'S'\nR'R'R'R' R'R'R'R' G'G'R'R' S'S'S'S'\nPPPP NDNN S'S'S'S' S'S'S'S'\nNNDD NNPP MMMM PPPP *PPPP",
+    "taal": "Kaherva",
+    "tempo": "135",
+    "notatedAt": "2026-11-01T20:00:00.000Z"
+   }
+  }
+ ],
+ "J60": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "PPPP PPPP\nggMM (nn)(DD)(PP)(PP)\nMMMM PPPP\nggMM PPPP\nS'S'S'S' nDPP\nggRR .n.nSS",
+    "antara": "S'S'S'S' S'S'S'S'\nnnDD g'R'S'S'\nnnnn DDPP\nggMM PPPP\nS'S'S'S' S'S'S'S'\nnnDD g'R'S'S'\nS'S'S'S' nDPP\nggRR .n.nSS",
+    "taal": "Kaherva",
+    "tempo": "160",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": []
+   }
+  }
+ ],
+ "3UA": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "(MP)(nS') (R'S')n DP gM Pn DP\ngg R.n SS (gP)(Dn) (S'n)(DP) (Mg)(RS)",
+    "antara": "PP Pg MP nn (Pn)S' S'S'\n(Pn)S' g'g' g'g' R'R' nS' S'S'\nPP Pg MP nn (Pn)S' S'S'\nnn nD PP (MP)(nS') (S'n)(DP) (Mg)(RS)",
+    "taal": "Ektaal",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "Antara line 2 differs slightly from the version already on the site."
+    ]
+   }
+  },
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "form",
+   "notation": {
+    "sthayi": "(MP)(nS') (R'S')n DP gM Pn DP\ngg R.n SS (gP)(Dn) (S'n)(DP) (Mg)(RS)",
+    "antara": "PP Pg MP nn (Pn)S' S'S'\nPn S'g' g'g' R'R' nS' S'S'\nPP Pg MP nn (Pn)S' S'S'\nnn nD PP (MP)(nS') (S'n)(DP) (Mg)(RS)",
+    "taal": "Ektaal",
+    "notatedAt": "2026-11-01T20:00:00.000Z"
+   }
+  }
+ ],
+ "LX8": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "(PP)(PP) (PP)(PP) (PP)(PP) (PP)(PP) (gg)(gg) (RR)(RR) (SS)(SS)\n(.n.n)(.n.n) (.n.n)(.n.n) (SS)(SS) (SS)(SS) (gP)(Dn) (S'n)(DP) (Mg)(RS)",
+    "antara": "(PP)(PP) (PP)(PP) (gg)(MM) (PP)(PP) (nn)(nn) (nn)(S'S') (S'S')(S'S')\n(g'g')(g'g') (g'g')(g'g') (R'R')(R'R') (S'S')(S'S') (nn)(nn) (nn)(S'S') (S'S')(S'S')\n(PP)(PP) (PP)(PP) (gg)(MM) (PP)(PP) (nn)(nn) (nn)(S'S') (S'S')(S'S')\n(nn)(nn) (nn)(nn) (DD)(DD) (PP)(PP) (gP)(Dn) (S'n)(DP) (Mg)(RS)",
+    "taal": "Ada Chautaal",
+    "tempo": "120",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The tabla player does not have Ada Chautaal (14 beats) yet, so it starts on Teentaal. Do not use it for this shabad."
+    ]
+   }
+  }
+ ],
+ "K14": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": ".nS\nMMMM MMgg\nMMMM PPPP\nPPPP M(gR).n.n\nSSSS SS\nS'S'S'S' S'S'S'S'\nnnDD PP(nS')S'\nnnnn DDPP\nggRR .n.nSS\n*ggRR .nS",
+    "antara": "PPPP nnnn\nS'S'S'S' (Pn)nS'S'\ng'g'g'g' R'R'R'R'\nnnnn S'S'S'S'\nPPPP nnnn\nS'S'S'S' (Pn)nS'S'\nnnnn DDPP\nggRR .n.nSS\n*ggRR .nS",
+    "taal": "Kaherva",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The sthayi starts on beat 7 (.nS)."
+    ]
+   }
+  }
+ ],
+ "25S": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "1, 2 (Kaherva)\ngggg RRRR\n.n.n.n.n SSSS\nMMMM PPPP\nggRR .n.nSS\n\n3, 4 (Teentaal)\nS'S'S'S' S'S'S'S'\nnnDD PPPP\nS'S'S'S' S'S'S'S'\nnnDD PPPP\nggMM PPPP\nggRR .n.nSS",
+    "antara": "1, 2 (Kaherva)\nPPPP nnnn\nS'S'S'S' (Pn)nS'S'\ng'g'g'g' R'R'R'R'\nnnnn S'S'S'S'\nPPPP nnnn\nS'S'S'S' (Pn)nS'S'\nnnnn DDPP\nggRR .n.nSS\n\n3, 4 (Teentaal)\ng'g'g'g' R'R'R'R'\nnnnn S'S'S'S'\nnnnn DDPP\nggRR .n.nSS",
+    "taal": "Kaherva",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "The sheet has two sets: 1, 2 in Kaherva and 3, 4 in Teentaal. The player is set to Kaherva.",
+     "Two unlabelled lines at the end of the sheet are left out: S'S'S'S' S'S'S'S' / g'g'R'R' S'S'S'S'"
+    ]
+   }
+  }
+ ],
+ "JGA": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "workbook",
+   "notation": {
+    "sthayi": "GGG mm mm\nGGG (mG)(RR) SS\n.D.D.N SS SS\nGGG (mG)(RR) SS",
+    "taal": "Rupak",
+    "notatedAt": "2026-12-24T20:00:00.000Z",
+    "notes": [
+     "No antara in the sheet yet.",
+     "Guess: these lines are the sthayi; the sheet does not label them."
+    ]
+   }
+  }
+ ],
+ "QTR": [
+  {
+   "savedAt": "2026-12-25T07:12:57.000Z",
+   "source": "form",
+   "notation": {
+    "sthayi": "S'S' (G'R')S'S' ND  NPP\nMM   MMM        GR  GSS",
+    "antara": "PP      NDN    S'(NS')     NS'S'\n(DN)S'  R'R'R' (M'G')R' S'S'S'\nPP      NDN    S'S'     NS'S'\nN(DN)   PPP    MM       (PM)(GR)(SS)",
+    "taal": "Jhaptaal",
+    "tempo": "75",
+    "notatedAt": "2026-11-01T20:00:00.000Z"
+   }
+  }
+ ]
+}

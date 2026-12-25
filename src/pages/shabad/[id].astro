@@ -1,7 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import TablaPlayer from '../../components/TablaPlayer.astro';
+import NotationGrid from '../../components/NotationGrid.astro';
 import shabads from '../../data/all-shabads.js';
+import { hasNotation as isNotated } from '../../data/apply-drafts.js';
+import { GRID_TAALS } from '../../lib/beat-grid.js';
 import { RAAGS } from '../../data/raags.js';
 import { bySourceOrder } from '../../data/sources.js';
 
@@ -36,7 +39,14 @@ export function getStaticPaths() {
 }
 
 const { shabad, prevId, nextId } = Astro.props;
-const hasNotation = Boolean(shabad.sthayi || shabad.antara || shabad.taal || shabad.key || shabad.alaap);
+const hasNotation = isNotated(shabad);
+const versions = shabad.versions || [];
+// Up to 8 beats fits beside the text; a longer cycle needs the full width.
+const wide = versions.some((v) => v.sections.some((s) =>
+  GRID_TAALS[s.taal].vibhags.reduce((a, b) => a + b) > 8));
+const notes = [...new Set(versions.flatMap((v) => v.notes || []))];
+const moved = [...new Set(versions.map((v) => v.movedTo).filter(Boolean))];
+const versionTitle = (v, i) => (versions.length < 2 ? null : v.label ? `Set ${v.label}` : `Version ${i + 1}`);
 
 const raagInfo = RAAGS[shabad.raag];
 const hasMusicalInfo = Boolean(
@@ -99,7 +109,7 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
     presetKey={shabad.key}
   />
 
-  <div class={hasNotation ? 'panels two' : 'panels one'}>
+  <div class={hasNotation ? (wide ? 'panels wide' : 'panels two') : 'panels one'}>
     <section class="text-panel">
       <h2>Shabad</h2>
       <div class="lines">
@@ -110,13 +120,25 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
     {hasNotation && (
       <section class="notation-panel">
         <h2>Sur / Notation</h2>
-        {shabad.draftNotes && (
-          <div class="draft-note" role="note">
-            <p><strong>Draft for class.</strong> Not yet checked by Ustaad ji.</p>
-            {shabad.draftNotes.length > 0 && (
-              <ul>{shabad.draftNotes.map((n) => <li>{n}</li>)}</ul>
-            )}
-          </div>
+        {versions.length > 0 && (
+          <>
+            <div class="draft-note" role="note">
+              <p><strong>Draft for class.</strong> Not yet checked by Ustaad ji.</p>
+              {moved.map((id) => (
+                <p><strong>This may be the wrong shabad.</strong> The workbook tab now names <a href={`/shabad/${id}/`}>{id}</a>.</p>
+              ))}
+              {notes.length > 0 && <ul>{notes.map((n) => <li>{n}</li>)}</ul>}
+            </div>
+            <ul class="key" aria-label="Key to the marks">
+              <li><b class="k-komal">G</b> komal</li>
+              <li><b class="k-teevra">M</b> teevra</li>
+              <li><b class="k-low">S</b> lower octave</li>
+              <li><b class="k-high">S</b> upper octave</li>
+              <li><b class="k-shared">SR</b> share one beat</li>
+              <li><span class="k-sam">1</span> sam</li>
+            </ul>
+            {versions.map((v, i) => <NotationGrid version={v} title={versionTitle(v, i)} />)}
+          </>
         )}
         {shabad.alaap && (
           <div class="block">
@@ -252,10 +274,22 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
     .draft-note p { margin: 0; }
     .draft-note ul { margin: 0.4rem 0 0; padding-left: 1.1rem; }
 
+    .key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.9rem 1.1rem; margin: 1.3rem 0; padding: 0; font-size: 0.85rem; color: var(--muted); }
+    .key b, .k-sam { position: relative; display: inline-block; margin-right: 0.25rem; color: var(--ink); font-size: 1rem; font-weight: 500; line-height: 1.2; }
+    .key b { border-bottom: 2px solid transparent; }
+    .key .k-komal { border-bottom-color: currentColor; }
+    .k-teevra::after { content: ''; position: absolute; left: 50%; top: -5px; width: 2px; height: 7px; margin-left: -1px; background: currentColor; }
+    .k-low::after, .k-high::after { content: ''; position: absolute; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
+    .k-low::after { bottom: -6px; }
+    .k-high::after { top: -4px; }
+    .k-shared::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 5px; border: 1.5px solid var(--accent); border-top: 0; border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+    .key .k-sam { background: #f8e8cf; padding: 0 0.4rem; font-size: 0.85rem; }
+
     .panels { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
     /* minmax(0, …): a long notation line must not widen its column. */
     .panels.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .panels.one { grid-template-columns: minmax(0, 1fr); }
+    .panels.wide .notation-panel { order: -1; }
+    .panels.one, .panels.wide { grid-template-columns: minmax(0, 1fr); }
     @media (max-width: 700px) {
       .panels.two { grid-template-columns: minmax(0, 1fr); }
       /* Stacked on a phone, notation first — otherwise you scroll past the
@@ -272,6 +306,7 @@ const pageTitle = [titleLine, shabad.raag, 'Shabad Notes'].filter(Boolean).join(
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 10px; padding: 1.25rem 1.4rem;
     }
+    @media (max-width: 700px) { .notation-panel { padding: 1rem 0.6rem; } }
     .notation-panel {
       background: #fdf6ee;
       border-color: #ecdcc4;

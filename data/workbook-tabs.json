@@ -1,112 +1,270 @@
 {
+ "readerVersion": 1,
+ "tabs": {
   "Anndhe jeevna veechar": {
-    "ids": [
-      "9KX"
-    ],
-    "hash": "927f493ecdfcf3db"
+   "ids": [
+    "9KX"
+   ],
+   "hash": "927f493ecdfcf3db"
   },
   "7 Nanak Je vich rupa hoe": {
-    "ids": [
-      "R4V",
-      "R0X",
-      "KG9"
-    ],
-    "hash": "e6e19c5af0d7f219"
+   "ids": [
+    "R4V",
+    "R0X",
+    "KG9"
+   ],
+   "hash": "e6e19c5af0d7f219",
+   "idNotes": {
+    "R0X": "Guess: uses the Nanak Je Vich Rupa Hoe notation, because the sheet lists this shabad on the same tab.",
+    "KG9": "Guess: uses the Nanak Je Vich Rupa Hoe notation, because the sheet lists this shabad on the same tab."
+   }
   },
   "8 DN Kal Meh Ram Naam Saar": {
-    "ids": [
-      "L5F"
-    ],
-    "hash": "141c7965f8919620"
+   "ids": [
+    "L5F"
+   ],
+   "hash": "141c7965f8919620",
+   "guesses": [
+    {
+     "section": "antara",
+     "cells": [
+      "G̲",
+      "G̲",
+      "G̲",
+      "G̲",
+      "Ṙ",
+      "Ṙ",
+      "Ṙ",
+      "Ṙ"
+     ],
+     "reads": [
+      "g'",
+      "g'",
+      "g'",
+      "g'",
+      "R'",
+      "R'",
+      "R'",
+      "R'"
+     ],
+     "note": "Guess: antara line 3 is sung in the upper octave (g'g'g'g'). The sheet has gggg."
+    }
+   ]
   },
   "10 DN Se Dhanwant Har Naam Liv ": {
-    "ids": [
-      "PHG"
-    ],
-    "hash": "8eecc305c01adeba"
+   "ids": [
+    "PHG"
+   ],
+   "hash": "ae15f9832ae1ee58"
   },
   "9 Dn - Kaisi Aarti": {
-    "ids": [
-      "Y6F"
-    ],
-    "hash": "49f77a6503caec3b"
+   "ids": [
+    "Y6F"
+   ],
+   "hash": "49f77a6503caec3b",
+   "guesses": [
+    {
+     "section": "sthayi",
+     "cells": [
+      "G̲",
+      "G̲",
+      "R",
+      "N̲",
+      "N̲",
+      "S",
+      "S"
+     ],
+     "reads": [
+      "g",
+      "g",
+      "R",
+      ".n",
+      ".n",
+      "S",
+      "S"
+     ],
+     "note": "Guess: sthayi line 4 has .n.n. The sheet has nn."
+    }
+   ]
   },
   "Koi Kar Saach Milo": {
-    "ids": [
-      "ZVF"
-    ],
-    "hash": "6689b8d9a87eccd5"
+   "ids": [
+    "ZVF"
+   ],
+   "hash": "6689b8d9a87eccd5"
   },
   "GB - 1 -Kaho Benanti": {
-    "ids": [
-      "ERW"
-    ],
-    "hash": "31b6a2ba2e556398"
+   "ids": [
+    "ERW"
+   ],
+   "hash": "31b6a2ba2e556398",
+   "guesses": [
+    {
+     "section": "sthayi",
+     "cells": [
+      ".D",
+      ".D",
+      "N",
+      "N",
+      "S",
+      "S",
+      "S",
+      "S"
+     ],
+     "reads": [
+      ".D",
+      ".D",
+      ".N",
+      ".N",
+      "S",
+      "S",
+      "S",
+      "S"
+     ],
+     "note": "Guess: in the sthayi line .D.D.N.N SSSS, the sheet has NN, not .N.N."
+    }
+   ]
   },
   "GB - 3 - So Sukhdata": {
-    "ids": [
-      "68K"
-    ],
-    "hash": "f6a441fe95b51505"
+   "ids": [
+    "68K"
+   ],
+   "hash": "f6a441fe95b51505",
+   "guesses": [
+    {
+     "section": "sthayi",
+     "cells": [
+      ".D",
+      ".D",
+      "N",
+      "N",
+      "Ṡ",
+      "Ṡ",
+      "Ṡ",
+      "Ṡ"
+     ],
+     "reads": [
+      ".D",
+      ".D",
+      ".N",
+      ".N",
+      "S",
+      "S",
+      "S",
+      "S"
+     ],
+     "note": "Guess: sthayi line 1 is .D.D.N.N SSSS. The sheet has .D.DNN S'S'S'S'."
+    }
+   ]
   },
   "GB - 4 - Parbhram Parmeshar Dha": {
-    "ids": [
-      "QSM"
-    ],
-    "hash": "490ad552b491ddc5"
+   "ids": [
+    "QSM"
+   ],
+   "hash": "490ad552b491ddc5"
   },
   "GB - 2 -Sab Jag Sacha": {
-    "ids": [
-      "9MV"
-    ],
-    "hash": "3451dfad52021202"
+   "ids": [
+    "9MV"
+   ],
+   "hash": "3451dfad52021202"
   },
   "Gaund - Sab Karta Sab Bhugta": {
-    "ids": [
-      "QTR"
-    ],
-    "hash": "08b2157abb959e9b"
+   "ids": [
+    "QTR"
+   ],
+   "hash": "08b2157abb959e9b"
   },
   "Mohe Bhairaag Bhaio": {
-    "ids": [
-      "CL3"
-    ],
-    "hash": "4ed61c6a602756d4"
+   "ids": [
+    "CL3"
+   ],
+   "hash": "4ed61c6a602756d4"
   },
   "Jap man Sat naam": {
-    "ids": [
-      "J60"
-    ],
-    "hash": "10f1f74d0ecd4c7e"
+   "ids": [
+    "J60"
+   ],
+   "hash": "10f1f74d0ecd4c7e"
   },
   "Bahuta Bolan Jhakhan Hoye": {
-    "ids": [
-      "3UA"
-    ],
-    "hash": "a560619410107215"
+   "ids": [
+    "3UA"
+   ],
+   "hash": "a560619410107215"
   },
   "5 Sun Maan Andhe": {
-    "ids": [
-      "LX8"
-    ],
-    "hash": "6d322dee44012116"
+   "ids": [
+    "LX8"
+   ],
+   "hash": "6d322dee44012116"
   },
   "MereShah": {
-    "ids": [
-      "K14"
-    ],
-    "hash": "2b3ea28e1487cae5"
+   "ids": [
+    "K14"
+   ],
+   "hash": "2b3ea28e1487cae5"
   },
   "Sahib Mera Neet Nava": {
-    "ids": [
-      "25S"
-    ],
-    "hash": "d255112b111f1623"
+   "ids": [
+    "25S"
+   ],
+   "hash": "d255112b111f1623"
   },
   "Tu Mere Lalan": {
-    "ids": [
-      "JGA"
-    ],
-    "hash": "3d3fe40d92116735"
+   "ids": [
+    "JGA"
+   ],
+   "hash": "3d3fe40d92116735"
+  },
+  "11 DN Gurmukh Har Ras Chakhe Ko": {
+   "ids": [
+    "PG7"
+   ],
+   "hash": "8a8357d9b80d1709"
+  },
+  "Sab jag sacha": {
+   "ids": [
+    "9MV"
+   ],
+   "hash": "4ea8b76af61ad342"
+  },
+  "Sheet4": {
+   "ids": [
+    "K57"
+   ],
+   "hash": "66b65779722ebe2f",
+   "retry": true
+  },
+  "Dhanasari Shaan": {
+   "ids": [],
+   "hash": "77de1c22d862375b",
+   "retry": true
+  },
+  "Soohi- x - Prem Ras  Rasak": {
+   "ids": [],
+   "hash": "e6775698b3b81e74",
+   "retry": true
+  },
+  "Sheet2": {
+   "ids": [],
+   "hash": "8e0051d1ecc3967a",
+   "retry": true
+  },
+  "Sheet1": {
+   "ids": [],
+   "hash": "25dfd196ace1d8e9",
+   "retry": true
+  },
+  "Sheet3": {
+   "ids": [],
+   "hash": "59cf6761f528ead2",
+   "retry": true
+  },
+  "Sheet5": {
+   "ids": [],
+   "hash": "277382349621d7ae",
+   "retry": true
   }
+ }
 }
