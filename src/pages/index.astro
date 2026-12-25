@@ -78,29 +78,43 @@ const browsableRaags = Object.keys(RAAGS)
     </div>
   </div>
 
-  {recent.length > 0 && (
-    <section id="recently-added">
-      <h2>Recently Added</h2>
-      <ul>
-        {recent.slice(0, 5).map((s) => (
-          <li><a href={`/shabad/${s.id}/`}>{s.preview}</a> <time datetime={s.firstNotated}>{longDate(s.firstNotated)}</time></li>
-        ))}
-      </ul>
-      {recent.length > 5 && (
-        <details>
-          <summary>{recent.length - 5} more from the same week</summary>
-          <ul>
-            {recent.slice(5).map((s) => (
-              <li><a href={`/shabad/${s.id}/`}>{s.preview}</a> <time datetime={s.firstNotated}>{longDate(s.firstNotated)}</time></li>
-            ))}
-          </ul>
-        </details>
-      )}
-      <a class="view-all-link" href="/notated/">View all {notatedCount} notated shabads &rarr;</a>
-    </section>
-  )}
-
   <div id="homepage-sections">
+    {recent.length > 0 && (
+      <section id="recently-added">
+        <div class="recent-heading">
+          <h2>Recently Added</h2>
+          <time datetime={recent[0].firstNotated}>{longDate(recent[0].firstNotated)}</time>
+        </div>
+        {[recent.slice(0, 3), recent.slice(3)].filter((group) => group.length).map((group, i) => {
+          const cards = (
+            <ul class="recent-list">
+              {group.map((s) => (
+                <li>
+                  <a class="result-card" href={`/shabad/${s.id}/`}>
+                    <div class="gurmukhi">{s.preview}</div>
+                    <div class="meta">
+                      <span>Ang {s.ang}</span>
+                      <span>{s.source}</span>
+                      <span>{s.raag}</span>
+                      <span>{s.writer}</span>
+                      {s.taal && <span class="taal">{s.taal}</span>}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          );
+          return i === 0 ? cards : (
+            <details>
+              <summary>Show {group.length} more from this week</summary>
+              {cards}
+            </details>
+          );
+        })}
+        <a class="view-all-link" href="/notated/">View all notated shabads &rarr;</a>
+      </section>
+    )}
+
     <section id="browse-raag">
       <h2>Browse by Raag</h2>
       <div class="raag-chips">
@@ -284,22 +298,29 @@ const browsableRaags = Object.keys(RAAGS)
     :global(.dropdown-tags span) { background: var(--accent-soft); color: var(--accent); padding: 0.1rem 0.5rem; border-radius: 999px; font-weight: 500; }
     :global(.dropdown-tags span.has-sur) { background: #d8ecd8; color: #2e6b2e; }
 
+    .result-card {
+      display: block; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.05rem 1.2rem; text-decoration: none; color: inherit;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .result-card:hover { border-color: var(--border); box-shadow: 0 4px 16px rgba(42, 35, 32, 0.1); }
+    .gurmukhi { font-family: var(--font-gurmukhi); font-size: 1.25rem; margin-bottom: 0.55rem; line-height: 1.5; }
+    .meta { display: flex; gap: 0.4rem; flex-wrap: wrap; font-size: 0.72rem; }
+    .meta span { background: var(--accent-soft); color: var(--accent); padding: 0.15rem 0.55rem; border-radius: 999px; font-weight: 500; }
+
     .site-credit { color: var(--muted); margin: 0 0 0.5rem; font-size: 0.9rem; }
     .site-credit a { color: var(--accent); }
 
-    #recently-added {
-      margin: 1.25rem 0 1.5rem; padding: 0.9rem 1.1rem; background: var(--panel);
-      border: 1px solid var(--border); border-radius: 10px;
+    #recently-added { margin-bottom: 2.25rem; }
+    .recent-heading { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.75rem; }
+    #recently-added h2 {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--muted); font-weight: 600; margin: 0;
+      font-family: var(--font-body);
     }
-    #recently-added h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
-    #recently-added ul { list-style: none; margin: 0; padding: 0; }
-    #recently-added li {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-      gap: 0 1rem; padding: 0.3rem 0; border-top: 1px solid var(--border);
-    }
-    #recently-added li a { font-family: var(--font-gurmukhi); font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
     #recently-added time { font-size: 0.8rem; color: var(--muted); }
-    #recently-added summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; padding: 0.4rem 0; }
+    .recent-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+    #recently-added summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; margin: 0.85rem 0; }
     .view-all-link {
       display: inline-block; margin-top: 0.9rem; color: var(--accent);
       font-size: 0.9rem; font-weight: 600; text-decoration: none;
